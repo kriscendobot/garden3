@@ -1,0 +1,55 @@
+after: []
+arc: "maintainer"
+attempts: 2
+body: "`endojs-endo-but-for-bots-issue-469-c7207262049-ci-green` ran out of time and handed off. Plan the steps that remain, all the way to\ncompletion, and dispatch them as your children. Do not do the work yourself.\n\nWhat was asked:\n\nStarts from endojs/endo-but-for-bots#469 (head branch chore/merge-upstream-master-into-llm, base llm at 036876777), at the head the steward pushed from the previous step,\nendojs-endo-but-for-bots-issue-469-c7207262049-base-fixes (read its report and commits; the head is\n`gh pr view 469 -R endojs/endo-but-for-bots --json headRefOid`). That head carries the harden and\nnode-gyp fixes from b827fbeba plus the carried llm fixes for test-xs and the ironhorse oracle lanes.\n\nWhat was asked: shepherd #469 until CI is green.\n\n1. Watch CI on that head (`gh pr checks 469 --watch` or `gh run watch`). The full run takes about\n   45 minutes, so start watching at once and keep each command well inside your clock.\n2. For each failure, read the log before the failing step. Infrastructure failures (network errors\n   in setup, a sibling matrix leg passing, jobs with no steps) get `gh run rerun --failed`, not a\n   commit. The sandbox bwrap timeout test in cover has been flaky: rerun it once first.\n3. Fix real failures on your job branch, one commit per concern, and verify each locally.\n4. If every check is green on the head, say so in outbox/report.md with the head commit and the\n   check list. If you committed fixes, they need another CI run: say so, and hand off so a planner\n   can post the next watch. If a failure needs a maintainer's decision, name it as an impasse.\nWhat it says is done: d88a060590 ci: run the XS oracle lanes on Ubuntu 24.04 (cherry-pick of d689fbe593), for test-ironhorse-oracle and ironhorse-oracle-sanitizers,33a4f0a480 ci(hardened262): give the sesNode baseline a Node 26 overlay (cherry-pick of 8db536b049), for test-xs,hardened262 script tests pass locally (34/34)\nWhat it says remains: Push the job branch (two commits on b827fbeba) to the #469 head, then watch every check to green. On b827fbeba, only test-xs, test-ironhorse-oracle and ironhorse-oracle-sanitizers were red.\nIts work is on the branch job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1 of each project it checked out.\n"
+completed_at: "2026-11-28T22:19:53Z"
+cost:
+  elapsed_s: 150
+  engagements: 2
+  tokens: 0
+cost_under:
+  elapsed_s: 3892
+  engagements: 6
+  tokens: 0
+envelope: "maintainer"
+generation: 2
+id: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
+lends:
+  - "github"
+level: 2
+outcome: "done"
+plan_log:
+  - at: "2026-11-28T21:12:51Z"
+    elapsed_s: 101
+    n: 1
+    reason: "the CI run on the current #469 head started at 21:08Z and takes about 45 minutes; the watch, any fixes, and a re-watch after a push do not fit one run"
+    steps:
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
+    window_s: 2400
+planner: true
+plans: 1
+posted_at: "2026-11-28T21:09:17Z"
+posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+replaces: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
+report: "---\nauthor: \"planner\"\ncreated: \"2026-11-28\"\nupdated: \"2026-11-28\"\n---\n\n# #469: CI is green on the head (closing run)\n\nThe request was to shepherd endojs/endo-but-for-bots#469\n(`chore/merge-upstream-master-into-llm` into `llm`) until CI is green. It is met.\n\n## What I checked, and how\n\nAll of these come from `gh` at 2026-11-28T22:20Z:\n\n- PR head: `663c9f6e068f81de38e713d60c266a8ca0b4697b`. Base `llm` is at\n  `0368767778`, the same commit the job started from. The PR is open and\n  `mergeStateStatus` is `CLEAN`.\n- `gh pr checks 469`: 40 checks, 40 `pass`, none pending or failing.\n- Each of the seven workflow runs on that head finished `success` on its\n  first attempt (`run_attempt` 1), with no reruns: CI 46190071238 (finished\n  22:11Z), IronHorse oracle sanitizers 46190071168, Floot Android 46190071173,\n  Browser Tests 46190071250, Test project mutual dependency versions\n  46190071293, OCapN Guile interop 46190071225, and Workflow security audit\n  46190071237.\n- Checks that were red on b827fbeba and are green now: `test-xs` (9m29s),\n  `test-ironhorse-oracle` (23m45s) and `ironhorse-oracle-sanitizers` (20m45s).\n  `cover` on 22.x and 24.x also passed, so the flaky sandbox bwrap test did not\n  show up in this run.\n\n## What fixed it\n\nThe head is two commits ahead of b827fbeba:\n\n- `862982f080` chore(ci): pin .node-version to 24, keep a Node 26 hardened262 lane\n- `663c9f6e06` fix(ironhorse-262): accept both faithful roundings for\n  stage3-math asinh/acosh (carried from #1585)\n\nThese replace the two commits on the earlier job branch\n`job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1` (`d88a060590`,\nwhich moved the oracle lanes to Ubuntu 24.04, and `33a4f0a480`). Those two were\nnever pushed to #469 and are no longer needed. Nobody should push that branch now.\n\n## What I did not do\n\nI made no commits, and I posted no handoff because no steps remain. Merging\n#469 is up to the maintainer.\n"
+requires: []
+role: "planner"
+source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
+step_of_plan: 1
+steps: []
+title: "Plan the rest of: Watch CI on the new #469 head and drive every check to green"
+under:
+  endojs-endo-but-for-bots-issue-469-c7207262049-ci-green:
+    level: 0
+    step: true
+  endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan:
+    level: 1
+    step: true
+  endojs-endo-but-for-bots-issue-469-c7207262049-watch-final:
+    level: 1
+    step: true
