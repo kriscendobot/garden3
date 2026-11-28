@@ -1,0 +1,33 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "#469 is endojs/endo-but-for-bots, head branch chore/merge-upstream-master-into-llm, base llm at 036876777.\n\nStarts from the #469 head 663c9f6e0 (confirm with `gh pr view 469 -R endojs/endo-but-for-bots --json headRefOid`). That head is b827fbeba plus two commits: 862982f080 \"chore(ci): pin .node-version to 24, keep a Node 26 hardened262 lane\" (carried from #1646, for test-xs) and 663c9f6e06 \"fix(ironhorse-262): accept both faithful roundings for stage3-math asinh/acosh\" (carried from #1585, for test-ironhorse-oracle and ironhorse-oracle-sanitizers). On b827fbeba only those three checks were red.\n\nThese two commits supersede the previous job's branch job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1 (d88a06059 moved the XS oracle lanes to Ubuntu 24.04; 33a4f0a48 added a Node 26 overlay). The head commit says the test fix is preferred over the runner move. Do not carry or push those two commits; start your checkout at 663c9f6e0.\n\n1. The CI runs on 663c9f6e0 were created at 2026-11-28T21:08:58Z (CI is run 46190071238; the oracle sanitizers, Android, browser, and Guile interop workflows are separate runs). Read `gh pr checks 469 -R endojs/endo-but-for-bots` at once. If they are still running, watch with short, bounded commands well inside your clock.\n2. For each failure, read the log before the failing step. Infrastructure failures (network errors in setup, a sibling matrix leg passing, jobs with no steps) get `gh run rerun --failed`, not a commit. The sandbox bwrap timeout test in cover has been flaky: rerun it once first.\n3. Fix real failures on your job branch, one commit per concern, each verified locally. Check first whether llm or an open upstream-carry pull request already has the fix, as the head's two commits did.\n4. If every check is green on 663c9f6e0, say so in outbox/report.md with the head commit and the full check list, and make no commits. If you committed fixes, say in the report that the steward must push your branch to the #469 head; the next step watches CI on it. If a failure needs a maintainer's decision, name it as an impasse."
+completed_at: "2026-11-28T22:01:52Z"
+cost:
+  elapsed_s: 2015
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+handed_to: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
+handoff:
+  elapsed_s: 2015
+  reason: "Clock ran out before CI finished. The four `test` matrix legs on 663c9f6e0 were still in `Run yarn test (affected set)` at 21:44Z. On b827fbeba the same legs took 51 to 60 minutes and passed, so they should end around 22:00 to 22:10Z."
+  window_s: 2400
+id: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+lends:
+  - "github"
+level: 0
+outcome: "handed-off"
+plans: 0
+posted_at: "2026-11-28T21:12:51Z"
+posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "shepherd"
+source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
+step_of_plan: 1
+title: "Watch CI on #469 head 663c9f6e0 and fix what is really red"
