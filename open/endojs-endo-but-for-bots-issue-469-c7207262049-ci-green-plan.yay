@@ -37,9 +37,6 @@ cost_under:
   tokens: 0
 envelope: "maintainer"
 generation: 1
-hold:
-  at: "2026-11-28T21:12:51Z"
-  reason: "plan"
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 lends:
   - "github"
