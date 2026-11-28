@@ -30,7 +30,7 @@ hold:
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
 lends:
   - "github"
-level: 2
+level: 3
 origin:
   by: "kriskowal"
   comment: 7207262049

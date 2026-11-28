@@ -1,5 +1,5 @@
 after:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
   - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
 arc: "maintainer"
 attempts: 1
@@ -45,7 +45,7 @@ hold:
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 lends:
   - "github"
-level: 1
+level: 2
 plan_log:
   - at: "2026-11-28T21:12:51Z"
     elapsed_s: 101
@@ -69,7 +69,7 @@ source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-72072
 step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
 step_of_plan: 1
 steps:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
   - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
 title: "Plan the rest of: Watch CI on the new #469 head and drive every check to green"
 under:
