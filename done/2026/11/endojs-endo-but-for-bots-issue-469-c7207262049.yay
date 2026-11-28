@@ -1,0 +1,38 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: `
+  Please shepherd until green in CI.
+
+completed_at: "2026-11-28T20:06:24Z"
+cost:
+  elapsed_s: 475
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+handed_to: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
+handoff:
+  elapsed_s: 475
+  reason: "CI can only go green after the steward pushes the two new commits to the pull request head, and three failing checks are pre-existing on the llm base, outside this pull request."
+  window_s: 2400
+id: "endojs-endo-but-for-bots-issue-469-c7207262049"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  comment: 7207262049
+  issue: 469
+  repo: "endojs/endo-but-for-bots"
+  url: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+outcome: "handed-off"
+plans: 0
+posted_at: "2026-11-28T19:56:53Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+title: "Please shepherd until green in CI."
