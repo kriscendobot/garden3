@@ -1,4 +1,6 @@
-after: []
+after:
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
 arc: "maintainer"
 attempts: 1
 body: `
@@ -13,20 +15,19 @@ body: `
   What it says remains: Push the branch to chore/merge-upstream-master-into-llm on endojs/endo-but-for-bots and watch CI on the new head. Expect these to stay red, since they fail identically on #1682 and #1686 against the same llm base 036876777: test-xs (hardened262 baseline: sesNode/module now fails test/intrinsics/ThrowTypeError/intrinsic-metadata.js), test-ironhorse-oracle and ironhorse-oracle-sanitizers (ironhorse-262 corpus_conversion_equivalence: 2 failures). They need their own fix on llm, or a maintainer's word that they do not gate #469. sandbox bwrap timeout test failed in cover and also fails on #1686: re-run it before treating it as gating. Any other failure on the new head is new and should be pursued.
   Its work is on the branch job/endojs-endo-but-for-bots-issue-469-c7207262049/1 of each project it checked out.
 
-claim:
-  at: "2026-11-28T20:08:38Z"
-  expires_at: "2026-11-28T20:59:08Z"
-  generation: 1
-  host: "endolin-garden-ece02cb4"
-  plot: ""
-  window_s: 2400
-  worker: "endolin-garden-ece02cb4-w"
+cost:
+  elapsed_s: 140
+  engagements: 1
+  tokens: 0
 cost_under:
   elapsed_s: 475
   engagements: 1
   tokens: 0
 envelope: "maintainer"
 generation: 1
+hold:
+  at: "2026-11-28T20:11:05Z"
+  reason: "plan"
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
 lends:
   - "github"
@@ -37,8 +38,17 @@ origin:
   issue: 469
   repo: "endojs/endo-but-for-bots"
   url: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+plan_log:
+  - at: "2026-11-28T20:11:05Z"
+    elapsed_s: 140
+    n: 1
+    reason: "CI on b827fbeba is still running; the known reds have open fixes on llm that #469 can carry"
+    steps:
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes"
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
+    window_s: 2400
 planner: true
-plans: 0
+plans: 1
 posted_at: "2026-11-28T20:06:28Z"
 posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049"
 priority: 5
@@ -47,6 +57,9 @@ replaces: "endojs-endo-but-for-bots-issue-469-c7207262049"
 requires: []
 role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+steps:
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
 title: "Plan the rest of: Please shepherd until green in CI."
 under:
   endojs-endo-but-for-bots-issue-469-c7207262049:
