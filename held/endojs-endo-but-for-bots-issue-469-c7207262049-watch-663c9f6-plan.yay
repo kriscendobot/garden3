@@ -1,4 +1,5 @@
-after: []
+after:
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish"
 arc: "maintainer"
 attempts: 1
 body: `
@@ -21,26 +22,33 @@ body: `
   What it says remains: Read `gh pr checks 469 -R endojs/endo-but-for-bots` once test (22.x, ubuntu-latest), test (24.x, ubuntu-latest), test (22.x, macos-15) and test (24.x, macos-15) in CI run 46190071238 finish. If all four pass, #469 is green at 663c9f6e0 with no change needed. If one fails, read its log before the failing step and rerun only if it is infrastructure or a known flake. Note that `garden project add endojs/endo-but-for-bots` failed in this slot because git reported dubious ownership of /home/kris/garden/repositories/endojs-endo-but-for-bots.git, so a fixer will need that fixed before it gets a checkout.
   Its work is on the branch job/endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6/1 of each project it checked out.
 
-claim:
-  at: "2026-11-28T22:05:07Z"
-  expires_at: "2026-11-28T22:55:37Z"
-  generation: 1
-  host: "endolin-garden-ece02cb4"
-  plot: ""
-  window_s: 2400
-  worker: "endolin-garden-ece02cb4-w"
+cost:
+  elapsed_s: 72
+  engagements: 1
+  tokens: 0
 cost_under:
   elapsed_s: 2015
   engagements: 1
   tokens: 0
 envelope: "maintainer"
 generation: 1
+hold:
+  at: "2026-11-28T22:06:57Z"
+  reason: "plan"
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
 lends:
   - "github"
 level: 1
+plan_log:
+  - at: "2026-11-28T22:06:57Z"
+    elapsed_s: 72
+    n: 1
+    reason: "three test legs on the #469 head were still running when the watch job ran out of time"
+    steps:
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish"
+    window_s: 2400
 planner: true
-plans: 0
+plans: 1
 posted_at: "2026-11-28T22:01:56Z"
 posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
 priority: 5
@@ -52,6 +60,8 @@ role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
 step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 step_of_plan: 1
+steps:
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish"
 title: "Plan the rest of: Watch CI on #469 head 663c9f6e0 and fix what is really red"
 under:
   endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6:
