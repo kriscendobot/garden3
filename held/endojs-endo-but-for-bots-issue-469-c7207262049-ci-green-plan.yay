@@ -1,4 +1,6 @@
-after: []
+after:
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
 arc: "maintainer"
 attempts: 1
 body: `
@@ -27,26 +29,34 @@ body: `
   What it says remains: Push the job branch (two commits on b827fbeba) to the #469 head, then watch every check to green. On b827fbeba, only test-xs, test-ironhorse-oracle and ironhorse-oracle-sanitizers were red.
   Its work is on the branch job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1 of each project it checked out.
 
-claim:
-  at: "2026-11-28T21:10:10Z"
-  expires_at: "2026-11-28T22:00:40Z"
-  generation: 1
-  host: "endolin-garden-ece02cb4"
-  plot: ""
-  window_s: 2400
-  worker: "endolin-garden-ece02cb4-w"
+cost:
+  elapsed_s: 101
+  engagements: 1
+  tokens: 0
 cost_under:
   elapsed_s: 1537
   engagements: 1
   tokens: 0
 envelope: "maintainer"
 generation: 1
+hold:
+  at: "2026-11-28T21:12:51Z"
+  reason: "plan"
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 lends:
   - "github"
 level: 1
+plan_log:
+  - at: "2026-11-28T21:12:51Z"
+    elapsed_s: 101
+    n: 1
+    reason: "the CI run on the current #469 head started at 21:08Z and takes about 45 minutes; the watch, any fixes, and a re-watch after a push do not fit one run"
+    steps:
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+      - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
+    window_s: 2400
 planner: true
-plans: 0
+plans: 1
 posted_at: "2026-11-28T21:09:17Z"
 posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
 priority: 5
@@ -58,6 +68,9 @@ role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
 step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
 step_of_plan: 1
+steps:
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
 title: "Plan the rest of: Watch CI on the new #469 head and drive every check to green"
 under:
   endojs-endo-but-for-bots-issue-469-c7207262049-ci-green:
