@@ -29,3 +29,13 @@ rows:
     role: "shepherd"
     source: "none"
     ts: "2026-11-28T20:40:45Z"
+  - arc: "maintainer"
+    elapsed_s: 1537
+    host: "endolin-garden-ece02cb4"
+    id: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
+    level: 0
+    outcome: "handoff"
+    pool: "claude-endolin"
+    role: "shepherd"
+    source: "none"
+    ts: "2026-11-28T21:09:05Z"
