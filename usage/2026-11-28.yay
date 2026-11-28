@@ -109,3 +109,13 @@ rows:
     role: "planner"
     source: "none"
     ts: "2026-11-28T22:19:49Z"
+  - arc: "maintainer"
+    elapsed_s: 45
+    host: "endolin-garden-ece02cb4"
+    id: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
+    level: 3
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "planner"
+    source: "none"
+    ts: "2026-11-28T22:22:21Z"
