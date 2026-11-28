@@ -1,0 +1,33 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "#469 is endojs/endo-but-for-bots, head branch chore/merge-upstream-master-into-llm, base llm at 036876777.\n\nStarts from the report and branch of endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6, and from the #469 head as it is now (`gh pr view 469 -R endojs/endo-but-for-bots --json headRefOid`).\n\n- If that step reported every check green on 663c9f6e0 and the head is still 663c9f6e0, read `gh pr checks 469` once to confirm, write the head commit and the check list in outbox/report.md, and finish. Make no commits.\n- If it committed fixes, the steward should have pushed them, so the head is no longer 663c9f6e0. Check that the head carries that step's commits. If it does not, report that the push is missing and stop. Otherwise watch the new CI run (about 45 minutes), rerun infrastructure failures and the flaky cover bwrap timeout test once with `gh run rerun --failed`, and fix any remaining real failure on your branch, one commit per concern, verified locally.\n- If that step named an impasse, carry the impasse into your report unchanged and stop.\n\nFinish with outbox/report.md giving the head commit and every check's conclusion. Say plainly whether all checks are green. If you committed fixes, say that they need another CI run."
+completed_at: "2026-11-28T22:17:24Z"
+cost:
+  elapsed_s: 79
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-final"
+lends:
+  - "github"
+level: 1
+outcome: "done"
+plans: 0
+posted_at: "2026-11-28T21:12:51Z"
+posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+report: "---\nauthor: \"shepherd\"\ncreated: \"2026-11-28\"\nupdated: \"2026-11-28\"\n---\n\n# CI on the final #469 head: all green\n\nendojs/endo-but-for-bots#469 (`chore/merge-upstream-master-into-llm` into\n`llm`). The head is still `663c9f6e068f81de38e713d60c266a8ca0b4697b`\n(`fix(ironhorse-262): accept both faithful roundings for stage3-math\nasinh/acosh`). I read it with `gh pr view 469 --json headRefOid` at\n2026-11-28T22:15Z.\n\n**All checks are green.** `gh pr checks 469` lists 40 check runs, and the\ncheck-runs API for 663c9f6e0 agrees: 40 runs, every one `success`. None is\npending, skipped or canceled, and the commit has no legacy commit statuses.\nI made no commits and need no rerun.\n\n## Check conclusions on 663c9f6e0\n\n| Check | Conclusion |\n| --- | --- |\n| android | pass |\n| browser-tests | pass |\n| build | pass |\n| build-ironhorse-wasm | pass |\n| build-wasm | pass |\n| build-xsnap | pass |\n| changes / Detect CI changes | pass |\n| changes / Detect CI changes | pass |\n| changes / Detect CI changes | pass |\n| changes / Detect CI changes | pass |\n| changes / Detect CI changes | pass |\n| check-action-pins | pass |\n| compare-ironhorse-math | pass |\n| cover (22.x, ubuntu-latest) | pass |\n| cover (24.x, ubuntu-latest) | pass |\n| cross-target-ironhorse | pass |\n| familiar-bundle | pass |\n| format-ironhorse | pass |\n| fuzz-ironhorse | pass |\n| ironhorse-oracle-sanitizers | pass |\n| lint | pass |\n| sandbox-drivers | pass |\n| test (22.x, macos-15) | pass |\n| test (22.x, ubuntu-latest) | pass |\n| test (24.x, macos-15) | pass |\n| test (24.x, ubuntu-latest) | pass |\n| test-async-hooks (22, ubuntu-latest) | pass |\n| test-hermes | pass |\n| test-ironhorse | pass |\n| test-ironhorse-calibration | pass |\n| test-ironhorse-macos | pass |\n| test-ironhorse-oracle | pass |\n| test-ironhorse-release | pass |\n| test-ocapn-guile-interop | pass |\n| test-ocapn-python | pass |\n| test-thixotrope-ironhorse | pass |\n| test-xs | pass |\n| viable-release (22.x, ubuntu-latest) | pass |\n| viable-release (24.x, ubuntu-latest) | pass |\n| zizmor | pass |\n\n## What I could not check\n\n- My home did not hold the report or branch of the previous step,\n  `endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6`. Its job\n  branch is also missing from the garden's repository; the\n  `job/...-issue-469-c7207262049-*` branches there are `/1`, `-base-fixes/1`\n  (at 663c9f6e0) and `-ci-green/1`. I took the first case of my job because\n  the head is still 663c9f6e0 and every check on it is green, so no fix from\n  that step can be waiting to be pushed.\n- `job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1` is at\n  `33a4f0a48`, two CI commits (`d88a06059`, `33a4f0a48`) on `b827fbeba`. It\n  is not an ancestor of the head, so its changes are not on #469. CI is green\n  without them, so I did nothing with it. A maintainer may want to drop it.\n- `garden project add` failed (git reported dubious ownership of\n  `repositories/endojs-endo-but-for-bots.git`). I had nothing to change, so I\n  read refs from the bare repository without a checkout.\n\nnext: none\n"
+requires: []
+role: "shepherd"
+source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
+step_of_plan: 1
+title: "Confirm CI is green on the final #469 head"
+under:
+  endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan:
+    level: 1
+    step: false
