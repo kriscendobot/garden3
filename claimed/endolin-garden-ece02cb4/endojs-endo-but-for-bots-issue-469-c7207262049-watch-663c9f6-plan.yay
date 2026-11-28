@@ -1,6 +1,6 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: `
   `endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6` ran out of time and handed off. Plan the steps that remain, all the way to
   completion, and dispatch them as your children. Do not do the work yourself.
@@ -21,10 +21,20 @@ body: `
   What it says remains: Read `gh pr checks 469 -R endojs/endo-but-for-bots` once test (22.x, ubuntu-latest), test (24.x, ubuntu-latest), test (22.x, macos-15) and test (24.x, macos-15) in CI run 46190071238 finish. If all four pass, #469 is green at 663c9f6e0 with no change needed. If one fails, read its log before the failing step and rerun only if it is infrastructure or a known flake. Note that `garden project add endojs/endo-but-for-bots` failed in this slot because git reported dubious ownership of /home/kris/garden/repositories/endojs-endo-but-for-bots.git, so a fixer will need that fixed before it gets a checkout.
   Its work is on the branch job/endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6/1 of each project it checked out.
 
+claim:
+  at: "2026-11-28T22:05:07Z"
+  expires_at: "2026-11-28T22:55:37Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
 cost_under:
   elapsed_s: 2015
   engagements: 1
   tokens: 0
+envelope: "maintainer"
+generation: 1
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
 lends:
   - "github"
