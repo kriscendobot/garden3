@@ -1,0 +1,29 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "#469 is endojs/endo-but-for-bots, head branch chore/merge-upstream-master-into-llm, base llm. Starts from the #469 head 663c9f6e068f81de38e713d60c266a8ca0b4697b; confirm it first with `gh pr view 469 -R endojs/endo-but-for-bots --json headRefOid`. If the head has moved, stop and report that, because what follows is proven only for 663c9f6e0.\n\nWhat is proven: at 2026-11-28T22:06Z, 37 of 40 checks on 663c9f6e0 had passed and none had failed. That includes test-xs, test-ironhorse-oracle and ironhorse-oracle-sanitizers, which were red on b827fbeba, plus both cover legs, lint, sandbox-drivers, test (22.x, ubuntu-latest) and every ironhorse lane. Three legs of CI run 46190071238 were still in progress: test (24.x, ubuntu-latest), started 21:14:14Z; test (22.x, macos-15), started 21:09:29Z; test (24.x, macos-15), started 21:10:06Z. The sibling test (22.x, ubuntu-latest) took 47m43s.\n\n1. Read `gh pr checks 469 -R endojs/endo-but-for-bots` at once. While those three run, wait with short, bounded commands (for example `gh event listen ... --timeout 5m`, or one `gh pr checks` every few minutes), well inside your clock.\n2. If all three pass, every check on 663c9f6e0 is green: write outbox/report.md with the head commit and the full check list, and make no commits.\n3. If one fails, read its log before the failing step (`gh run view 46190071238 -R endojs/endo-but-for-bots --log-failed`). Infrastructure (network errors in setup, a runner lost, no steps run) or a known flake gets `gh run rerun 46190071238 --failed` once, then watch the rerun. A real failure gets a fix on your job branch, one commit per concern, each verified locally. First check whether llm or an open upstream-carry pull request already has it, as the head's two commits did. Report that the steward must push your branch to the #469 head.\n4. If a leg is still running near the end of your clock, or a failure needs a maintainer's decision, say so in outbox/report.md and hand off; do not report it as green.\n\nDo not carry the commits of job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1 (d88a06059, 33a4f0a48); 663c9f6e0 supersedes them.\n\nKnown obstacle: in the previous slot, `garden project add endojs/endo-but-for-bots` failed because git reported dubious ownership of /home/kris/garden/repositories/endojs-endo-but-for-bots.git. You need a checkout only for step 3's fix. If it fails the same way, report it as an impasse for the maintainer with the exact error, and name the fix the failing leg needs, rather than cloning."
+completed_at: "2026-11-28T22:12:10Z"
+cost:
+  elapsed_s: 151
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish"
+lends:
+  - "github"
+level: 0
+outcome: "done"
+plans: 0
+posted_at: "2026-11-28T22:06:57Z"
+posted_by: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+report: "# #469: every check on 663c9f6e0 is green\n\nendojs/endo-but-for-bots#469 (`chore/merge-upstream-master-into-llm` into `llm`).\nIts head is still `663c9f6e068f81de38e713d60c266a8ca0b4697b`. I checked this with\n`gh pr view 469 --json headRefOid` when I started at 22:09Z and again at 22:12Z.\n\nThe three legs of CI run 46190071238 that were still running have finished, and all passed:\n\n- test (24.x, macos-15): pass, 56m4s (already done when I started)\n- test (22.x, macos-15): pass, 1h1m48s\n- test (24.x, ubuntu-latest): pass, 57m25s\n\nAt 22:12Z, `gh pr checks 469` lists 40 checks, all `pass`. None failed or is pending.\nI made no commits, triggered no reruns and opened no checkout.\n\n## Full check list (name, conclusion, duration)\n\n```\nandroid\tpass\t5m12s\nbrowser-tests\tpass\t3m41s\nbuild\tpass\t41s\nbuild-ironhorse-wasm\tpass\t3m40s\nbuild-wasm\tpass\t27s\nbuild-xsnap\tpass\t5m50s\nchanges / Detect CI changes\tpass\t22s\nchanges / Detect CI changes\tpass\t18s\nchanges / Detect CI changes\tpass\t24s\nchanges / Detect CI changes\tpass\t20s\nchanges / Detect CI changes\tpass\t23s\ncheck-action-pins\tpass\t44s\ncompare-ironhorse-math\tpass\t12s\ncover (22.x, ubuntu-latest)\tpass\t16m49s\ncover (24.x, ubuntu-latest)\tpass\t20m55s\ncross-target-ironhorse\tpass\t5m5s\nfamiliar-bundle\tpass\t45s\nformat-ironhorse\tpass\t37s\nfuzz-ironhorse\tpass\t10m15s\nironhorse-oracle-sanitizers\tpass\t20m45s\nlint\tpass\t14m13s\nsandbox-drivers\tpass\t8m5s\ntest (22.x, macos-15)\tpass\t1h1m48s\ntest (22.x, ubuntu-latest)\tpass\t47m43s\ntest (24.x, macos-15)\tpass\t56m4s\ntest (24.x, ubuntu-latest)\tpass\t57m25s\ntest-async-hooks (22, ubuntu-latest)\tpass\t1m44s\ntest-hermes\tpass\t2m1s\ntest-ironhorse\tpass\t20m40s\ntest-ironhorse-calibration\tpass\t1m40s\ntest-ironhorse-macos\tpass\t17m33s\ntest-ironhorse-oracle\tpass\t23m45s\ntest-ironhorse-release\tpass\t13m22s\ntest-ocapn-guile-interop\tpass\t4m52s\ntest-ocapn-python\tpass\t2m3s\ntest-thixotrope-ironhorse\tpass\t23m43s\ntest-xs\tpass\t9m29s\nviable-release (22.x, ubuntu-latest)\tpass\t4m50s\nviable-release (24.x, ubuntu-latest)\tpass\t3m43s\nzizmor\tpass\t14s\n```\n\nnext: none. #469 is green on 663c9f6e0 and ready for review or merge.\nDo not carry d88a06059 or 33a4f0a48 from job/endojs-endo-but-for-bots-issue-469-c7207262049-ci-green/1.\n"
+requires: []
+role: "shepherd"
+source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
+step_of_plan: 1
+title: "Finish watching the last three test legs on #469 head 663c9f6e0, and fix what is really red"
