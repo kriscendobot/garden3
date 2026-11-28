@@ -59,3 +59,13 @@ rows:
     role: "shepherd"
     source: "none"
     ts: "2026-11-28T22:01:48Z"
+  - arc: "maintainer"
+    elapsed_s: 72
+    host: "endolin-garden-ece02cb4"
+    id: "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
+    level: 1
+    outcome: "handoff"
+    pool: "claude-endolin"
+    role: "planner"
+    source: "none"
+    ts: "2026-11-28T22:06:54Z"
