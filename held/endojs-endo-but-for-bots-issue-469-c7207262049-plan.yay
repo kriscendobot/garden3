@@ -1,5 +1,4 @@
 after:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes"
   - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
 arc: "maintainer"
 attempts: 1
@@ -20,8 +19,8 @@ cost:
   engagements: 1
   tokens: 0
 cost_under:
-  elapsed_s: 475
-  engagements: 1
+  elapsed_s: 2165
+  engagements: 2
   tokens: 0
 envelope: "maintainer"
 generation: 1
@@ -58,10 +57,12 @@ requires: []
 role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
 steps:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes"
   - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
 title: "Plan the rest of: Please shepherd until green in CI."
 under:
   endojs-endo-but-for-bots-issue-469-c7207262049:
+    level: 0
+    step: true
+  endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes:
     level: 0
     step: true

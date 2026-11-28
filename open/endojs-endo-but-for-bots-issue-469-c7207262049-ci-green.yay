@@ -1,5 +1,4 @@
-after:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes"
+after: []
 arc: "maintainer"
 attempts: 0
 body: "Starts from endojs/endo-but-for-bots#469 (head branch chore/merge-upstream-master-into-llm, base llm at 036876777), at the head the steward pushed from the previous step,\nendojs-endo-but-for-bots-issue-469-c7207262049-base-fixes (read its report and commits; the head is\n`gh pr view 469 -R endojs/endo-but-for-bots --json headRefOid`). That head carries the harden and\nnode-gyp fixes from b827fbeba plus the carried llm fixes for test-xs and the ironhorse oracle lanes.\n\nWhat was asked: shepherd #469 until CI is green.\n\n1. Watch CI on that head (`gh pr checks 469 --watch` or `gh run watch`). The full run takes about\n   45 minutes, so start watching at once and keep each command well inside your clock.\n2. For each failure, read the log before the failing step. Infrastructure failures (network errors\n   in setup, a sibling matrix leg passing, jobs with no steps) get `gh run rerun --failed`, not a\n   commit. The sandbox bwrap timeout test in cover has been flaky: rerun it once first.\n3. Fix real failures on your job branch, one commit per concern, and verify each locally.\n4. If every check is green on the head, say so in outbox/report.md with the head commit and the\n   check list. If you committed fixes, they need another CI run: say so, and hand off so a planner\n   can post the next watch. If a failure needs a maintainer's decision, name it as an impasse."
@@ -19,3 +18,7 @@ source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-72072
 step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
 step_of_plan: 1
 title: "Watch CI on the new #469 head and drive every check to green"
+under:
+  endojs-endo-but-for-bots-issue-469-c7207262049-base-fixes:
+    level: 0
+    step: false
