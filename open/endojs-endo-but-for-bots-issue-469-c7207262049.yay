@@ -1,0 +1,25 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: `
+  Please shepherd until green in CI.
+
+id: "endojs-endo-but-for-bots-issue-469-c7207262049"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  comment: 7207262049
+  issue: 469
+  repo: "endojs/endo-but-for-bots"
+  url: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+plans: 0
+posted_at: "2026-11-28T19:56:53Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
+title: "Please shepherd until green in CI."
