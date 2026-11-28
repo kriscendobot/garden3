@@ -1,5 +1,4 @@
-after:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan"
+after: []
 arc: "maintainer"
 attempts: 0
 body: "#469 is endojs/endo-but-for-bots, head branch chore/merge-upstream-master-into-llm, base llm at 036876777.\n\nStarts from the report and branch of endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6, and from the #469 head as it is now (`gh pr view 469 -R endojs/endo-but-for-bots --json headRefOid`).\n\n- If that step reported every check green on 663c9f6e0 and the head is still 663c9f6e0, read `gh pr checks 469` once to confirm, write the head commit and the check list in outbox/report.md, and finish. Make no commits.\n- If it committed fixes, the steward should have pushed them, so the head is no longer 663c9f6e0. Check that the head carries that step's commits. If it does not, report that the push is missing and stop. Otherwise watch the new CI run (about 45 minutes), rerun infrastructure failures and the flaky cover bwrap timeout test once with `gh run rerun --failed`, and fix any remaining real failure on your branch, one commit per concern, verified locally.\n- If that step named an impasse, carry the impasse into your report unchanged and stop.\n\nFinish with outbox/report.md giving the head commit and every check's conclusion. Say plainly whether all checks are green. If you committed fixes, say that they need another CI run."
@@ -19,3 +18,7 @@ source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-72072
 step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 step_of_plan: 1
 title: "Confirm CI is green on the final #469 head"
+under:
+  endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-plan:
+    level: 1
+    step: false
