@@ -1,5 +1,4 @@
-after:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish"
+after: []
 arc: "maintainer"
 attempts: 1
 body: `
@@ -27,8 +26,8 @@ cost:
   engagements: 1
   tokens: 0
 cost_under:
-  elapsed_s: 2015
-  engagements: 1
+  elapsed_s: 2166
+  engagements: 2
   tokens: 0
 envelope: "maintainer"
 generation: 1
@@ -60,10 +59,12 @@ role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
 step_of: "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 step_of_plan: 1
-steps:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish"
+steps: []
 title: "Plan the rest of: Watch CI on #469 head 663c9f6e0 and fix what is really red"
 under:
   endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6:
+    level: 0
+    step: true
+  endojs-endo-but-for-bots-issue-469-c7207262049-watch-663c9f6-finish:
     level: 0
     step: true
