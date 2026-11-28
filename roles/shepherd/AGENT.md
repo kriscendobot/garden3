@@ -144,6 +144,13 @@ from prose. When unsure: `next: fixer` for a failure inside the diff,
   socket inode for readiness and get `ECONNREFUSED`. Unlink the known
   temporary socket path before spawning the replacement, then wait for the
   new socket. Harness cleanup, not a weakened assertion.
+- **Runner drift on `ubuntu-latest` and `lts/*`** (26.04, Node 26) moves
+  XS oracle math by 1 ulp (`stage3-math/054.js`, `055.js`) and the
+  hardened262 sesNode baseline (`ThrowTypeError/intrinsic-metadata.js`).
+  The fixes already exist on side branches: `git log --all --grep` for
+  "XS oracle lanes on Ubuntu 24.04" and "Node 26 overlay", then cherry-pick.
+- **`Dynamic require of "util"` from corepack's yarn** in a slot: the home's
+  `package.json` makes the cached `yarn.js` ESM. Set `COREPACK_HOME=/tmp/...`.
 - **Every job red in seconds, no steps, no runner, no log:** GitHub never
   started the jobs (an account billing block, say). Nothing in the diff fixes
   it: `next: maintainer`, and name it.
