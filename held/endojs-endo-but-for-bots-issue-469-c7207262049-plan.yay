@@ -1,5 +1,5 @@
 after:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 arc: "maintainer"
 attempts: 1
 body: `
@@ -30,7 +30,7 @@ hold:
 id: "endojs-endo-but-for-bots-issue-469-c7207262049-plan"
 lends:
   - "github"
-level: 1
+level: 2
 origin:
   by: "kriskowal"
   comment: 7207262049
@@ -57,7 +57,7 @@ requires: []
 role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/pull/469#issuecomment-7207262049"
 steps:
-  - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green"
+  - "endojs-endo-but-for-bots-issue-469-c7207262049-ci-green-plan"
 title: "Plan the rest of: Please shepherd until green in CI."
 under:
   endojs-endo-but-for-bots-issue-469-c7207262049:
