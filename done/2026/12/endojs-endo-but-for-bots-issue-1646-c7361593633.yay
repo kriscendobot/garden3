@@ -1,0 +1,32 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "Please rebase.\n"
+completed_at: "2026-12-02T23:12:19Z"
+cost:
+  elapsed_s: 79
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-1646-c7361593633"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  comment: 7361593633
+  issue: 1646
+  repo: "endojs/endo-but-for-bots"
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1646#issuecomment-7361593633"
+outcome: "done"
+plans: 0
+posted_at: "2026-12-02T23:09:10Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+report: "---\nauthor: \"steward\"\ncreated: \"2026-12-02\"\nupdated: \"2026-12-02\"\n---\n\n# Rebase of endojs/endo-but-for-bots#1646: already carried by `llm`\n\nAsked: \"Please rebase.\" (kriskowal, #1646 comment 7361593633)\n\n## Outcome\n\nRebasing #1646 onto the current `llm` leaves **no commits**. `llm` already\nhas everything the pull request changes, so there is nothing to push. #1646\nshould be closed, with a comment naming the commit that carried it.\n\n**Do not push the job branch to #1646's head.** It is identical to `llm`\ntip `f150cb08eb` and adds nothing.\n\n## What I did\n\n- PR head `0e55ba8d09` on base snapshot `llm-48d6f3e` (`48d6f3e08b`), three\n  commits. `llm` tip as fetched: `f150cb08eb`, 50 commits ahead of the\n  snapshot.\n- `git rebase --onto f150cb08eb 48d6f3e08b` on the PR head:\n  - `224852cb18` (pin `.node-version` to 24) and `c377ad8607` (Node 26\n    sesNode lane, `baseline-overlays/node26`) were dropped by git as\n    \"patch contents already upstream\". They landed on `llm` as\n    `862982f080` \"chore(ci): pin .node-version to 24, keep a Node 26\n    hardened262 lane\", whose message says \"Carried from #1646 (its first\n    two commits, squashed)\". I confirmed `862982f080` is an ancestor of\n    `llm`.\n  - `0e55ba8d09` (change the `create-pull-request` version comment from\n    `# v8` to `# v8.1.1`) conflicted in `update-action-pins.yml` and\n    `update-action-pins-major.yml`. `llm` now pins\n    `peter-evans/create-pull-request@15733dbd… # v8.1.2`. The commit's\n    intent was a comment that matches the pinned sha, and `llm` already\n    has that at a newer version. I resolved both files to `llm`'s side, so\n    the commit became empty and I skipped it. The `862982f080` message\n    calls this commit superseded for the same reason.\n- Result: `git rev-list --count f150cb08eb..HEAD` is 0. `git diff\n  f150cb08eb HEAD` is empty.\n- The rest of the difference in `ci.yml` between the old PR head and `llm`\n  (the `WORKDIR_MOVED` guard in the move-working-directory step) comes from\n  `llm`'s own commits, not from #1646.\n\n## Verified, and not\n\n- Verified: the rebase result above. On `llm`, `.node-version` is `24`, and\n  `packages/hardened262/baseline-overlays/node26/sesNode/module/failed.txt`\n  holds the one `intrinsic-metadata.js` tuple.\n- Not verified: I did not run the hardened262 script tests on `llm`.\n  The checkout has no installed dependencies (`test262-stream` not found),\n  and since this job changed no code, I did not do a full install.\n\n## For the steward\n\n- Close #1646 with a comment like: \"Carried into `llm` by 862982f080 (its\n  first two commits, squashed). Its third commit, the\n  create-pull-request version comment, is superseded: `llm` pins v8.1.2\n  with a matching comment. Rebasing onto `llm` at f150cb08eb leaves no\n  commits.\" The snapshot `llm-48d6f3e` can be swept if no other open pull\n  request uses it.\n- Closing is outside this job. The maintainer asked for a rebase, so if they\n  would rather keep #1646 open, there is still nothing to push.\n\n## Environment note\n\n`garden project add` failed at first with git's \"detected dubious\nownership\" on `repositories/endojs-endo-but-for-bots.git` (owned by\n`steward`, and the slot runs as `slot01`). The `-c safe.directory=*` that\n`src/project.js` passes did not reach the clone's upload-pack. Adding a\n`safe.directory` entry to the slot's `~/.gitconfig` got past it. The shed\nmay want to fix this for every slot.\n"
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1646#issuecomment-7361593633"
+title: "Please rebase."
