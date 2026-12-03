@@ -189,3 +189,13 @@ rows:
     role: "steward"
     source: "none"
     ts: "2026-12-03T14:56:11Z"
+  - arc: "maintainer"
+    elapsed_s: 117
+    host: "endolin-garden-ece02cb4"
+    id: "kriscendobot-garden-issue-133-c7382204662"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "steward"
+    source: "none"
+    ts: "2026-12-03T14:56:25Z"
