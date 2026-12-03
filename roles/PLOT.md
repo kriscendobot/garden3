@@ -14,9 +14,7 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Building `endo-but-for-bots`'s `rust/engine` in a slot (as of 2026-12-03)
-  needs what the slot lacks: the gnu `rust-std` passed as `--sysroot`, a C
-  toolchain (`zig cc` behind a `cc` wrapper that drops `--target=`), the
-  pinned `c/moddable` sources, `TMPDIR` off the `noexec` `/tmp`, and
-  `RUSTDOC` set to the toolchain's `rustdoc`. Job `ironhorse-shepherd-1603`'s
-  report says how.
+- The slot's `rust` capability has only the musl std and no C linker, so a
+  crate graph with proc-macros or build scripts (the ironhorse engine in
+  `endojs/endo-but-for-bots`) does not build here; say so and hand off
+  rather than hunt for a workaround.
