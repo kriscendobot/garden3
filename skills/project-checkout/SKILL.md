@@ -1,7 +1,7 @@
 ---
 author: "builder"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-03"
 ---
 
 # Project checkout
@@ -24,3 +24,9 @@ garden project list
   not clone it.
 - Uncommitted work is saved to a `wip/` branch when your run ends, as a last
   resort. Commit instead.
+- If `add` fails with "dubious ownership" (the bare repository belongs to
+  another account), set `GIT_CONFIG_GLOBAL` to a scratch file holding
+  `[safe] directory = *` and retry. Keep it set for later git commands.
+- Before you plan a Rust build, check that the host can do one: `which cc`,
+  and `ls $(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n 's/host: //p')/lib`.
+  If either is missing, hand off early.
