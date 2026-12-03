@@ -29,3 +29,13 @@ rows:
     role: "builder"
     source: "none"
     ts: "2026-12-03T12:21:21Z"
+  - arc: "ironhorse-test262-ratchet"
+    elapsed_s: 1878
+    host: "endolin-garden-ece02cb4"
+    id: "ironhorse-shepherd-1601"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-03T12:23:18Z"
