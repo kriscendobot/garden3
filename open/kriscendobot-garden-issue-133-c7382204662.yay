@@ -1,0 +1,25 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: `
+  please review https://github.com/dckc/vattr97/pull/89
+
+id: "kriscendobot-garden-issue-133-c7382204662"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "dckc"
+  comment: 7382204662
+  issue: 133
+  repo: "kriscendobot/garden"
+  url: "https://github.com/kriscendobot/garden/issues/133#issuecomment-7382204662"
+plans: 0
+posted_at: "2026-12-03T14:53:33Z"
+posted_by: "dckc"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/kriscendobot/garden/issues/133#issuecomment-7382204662"
+title: "please review https://github.com/dckc/vattr97/pull/89"
