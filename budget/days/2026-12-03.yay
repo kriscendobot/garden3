@@ -1,0 +1,36 @@
+arcs:
+  - arc: "ironhorse-test262-ratchet"
+    share: 0.25
+    status: "active"
+  - arc: "unallocated"
+    share: 0
+    status: "active"
+at: "2026-12-03T00:01:34Z"
+date: "2026-12-03"
+pools:
+  - envelopes:
+      foreman:
+        available: 61359208
+        credit: 61359208
+        spent: 0
+        swept: 0
+      ironhorse-test262-ratchet:
+        available: 52385198
+        credit: 67725000
+        spent: 0
+        swept: 15339802
+      maintainer:
+        available: 157155594
+        credit: 203175000
+        spent: 0
+        swept: 46019406
+      unallocated:
+        available: 0
+        credit: 0
+        spent: 0
+        swept: 0
+    pool: "claude-endolin"
+    total: 270900000
+    weekly_tokens: 301000000
+week_fraction: 0.6133
+week_start: "2026-11-28T17:00:00Z"
