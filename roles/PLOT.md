@@ -14,7 +14,7 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- The slot's Rust toolchain has only the musl standard library and no C
-  compiler, so a project with build scripts, proc-macros or C code (such as
-  endo-but-for-bots' `rust/engine`) cannot build here. Check with one
-  `cargo build` early, and hand off the test run instead of fighting it.
+- A slot has no C compiler or system linker and only the musl Rust std, so
+  crates with build scripts or proc macros (such as endo's `rust/engine`) do
+  not build there. Check with `cargo test --no-run` before planning to verify
+  in the slot.
