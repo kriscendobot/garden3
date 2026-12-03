@@ -1,0 +1,48 @@
+abandoned_by: "endolin-garden-ece02cb4"
+abandoned_with: "ironhorse-shepherd-1621-plan"
+after: []
+arc: "ironhorse-test262-ratchet"
+attempts: 0
+body: `
+  `ironhorse-shepherd-1621` ran out of time and handed off. Plan the steps that remain, all the way to
+  completion, and dispatch them as your children. Do not do the work yourself.
+
+  What was asked:
+
+  Shepherd ironhorse test262 ratchet head #1621 to passing CI on its own, ready to be consolidated into llm. The maintainer: "merge the various heads of the ratchet first, provided they are individually shepherded to passing in CI and ready to be consolidated."
+
+  Project: endojs/endo-but-for-bots. PR #1621, "fix(ironhorse-vm): await reads the promise constructor; RegExp results carry index/input/groups (test262 ratchet slice 16: +10)", branch ironhorse-test262-ratchet-sixteenth-slice-20261101, base llm.
+
+  Before this job was released, llm gained the XS oracle's pinned Math (job ironhorse-xs-oracle-pinned-libm); before that, every head was red only on test-ironhorse-oracle and ironhorse-oracle-sanitizers, for that reason and no other.
+
+  1. Merge current llm into the head (the repo merges PRs by rebase; a merge of llm into the head is fine for shepherding, and a rebase is fine if it is clean).
+  2. Resolve conflicts. Generated files are regenerated, never hand-merged: snapshot goldens with the ignored test regenerate_persistence_identities in rust/engine/ironhorse-snapshot/tests/state_golden.rs; whole-tree expectations with rust/engine/ironhorse-262/scripts/expectation-shards.sh; fuzz seeds as their test documents.
+  3. Run what CI runs for this head's changed crates, including the oracle lane (rust/engine: cargo test --locked -p ironhorse-compile -p ironhorse-regexp -p ironhorse-262 -p ironhorse-fuzz --features ironhorse-compile/parity,ironhorse-regexp/parity, RUST_MIN_STACK=33554432), and cargo clippy -D warnings. Fix what fails within the head's purpose. The floor only rises: a covered case lost is a failure to fix, not a baseline to rewrite.
+  4. Commit on the head's branch. Report: what changed, tests run and their results, the covered-count delta against llm, and any file another ratchet head also changes (consolidation will need it). You have no remote: the steward pushes the branch and watches CI.
+  What it says is done: Merged current llm (f55d004cf3) into the head (job branch job/ironhorse-shepherd-1621/1, merge commit ed569cddaa on top of the head tip 4ba0410fc2). The only conflicts were the peter-evans/create-pull-request pins in .github/workflows/update-action-pins.yml and update-action-pins-major.yml; both now take the newer v8.1.2 pin from llm. Since the merge base (9a14ddf660), llm changed none of the files this head changes, and its only rust/ commit (663c9f6e06, the stage3-math rounding fix) touches no engine source, so the snapshot goldens and whole-tree shards were carried unchanged and not regenerated. Covered rows: llm 77067, head 77077 (+10, none lost).
+  What it says remains: On a host whose toolchain can build the engine: in rust/engine run RUST_MIN_STACK=33554432 cargo test --locked -p ironhorse-compile -p ironhorse-regexp -p ironhorse-262 -p ironhorse-fuzz --features ironhorse-compile/parity,ironhorse-regexp/parity, the snapshot and VM tests for the crates the head changes (ironhorse-vm, ironhorse-snapshot), and cargo clippy -D warnings. Fix what fails within the purpose of the head; if a snapshot golden fails, regenerate with the ignored regenerate_persistence_identities test. Then the steward pushes the branch and watches CI. Overlap with other ratchet heads was not computed: no other head branch is in this checkout.
+  Its work is on the branch job/ironhorse-shepherd-1621/1 of each project it checked out.
+
+completed_at: "2026-12-03T13:05:51Z"
+cost_under:
+  elapsed_s: 220
+  engagements: 1
+  tokens: 0
+id: "ironhorse-shepherd-1621-plan"
+level: 1
+outcome: "abandoned"
+planner: true
+plans: 0
+posted_at: "2026-12-03T13:02:23Z"
+posted_by: "ironhorse-shepherd-1621"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+replaces: "ironhorse-shepherd-1621"
+requires: []
+role: "planner"
+title: "Plan the rest of: Shepherd ratchet head #1621 to green"
+under:
+  ironhorse-shepherd-1621:
+    level: 0
+    step: true
