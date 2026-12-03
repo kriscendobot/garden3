@@ -14,7 +14,6 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- The slot's Rust toolchain has only the musl standard library and there is
-  no C compiler, so endo's `rust/engine` crates (and the XS oracle) cannot
-  build here: check `ls $(rustc --print sysroot)/lib/rustlib` before planning a
-  local cargo run, and hand off early if the host target's std is missing.
+- To review a pull request in a project the garden holds no repository
+  for, `gh pr diff` into `scratch/` (with `lends: ["github"]`) is enough
+  to read it; say in the report that the suite was not run.
