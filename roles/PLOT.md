@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-03"
+updated: "2026-12-04"
 ---
 
 # Plot brief
@@ -14,9 +14,17 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- If `garden project add` fails on "dubious ownership", point
-  `GIT_CONFIG_GLOBAL` at a scratch file holding `[safe] directory = *`.
-  Git drops `-c` config when it spawns upload-pack for a local clone.
-- The box's Rust has only the musl std and no C compiler. Crates with build
-  scripts, proc-macros or C (the ironhorse engine, the XS oracle) cannot be
-  built here. Say so early and verify by other means.
+
+## Building rust/engine in a slot
+
+The slot has only the musl Rust standard library and no C toolchain.
+Copy the toolchain (`$(rustc --print sysroot)`) into `scratch/`, add the
+matching `rust-std-<version>-x86_64-unknown-linux-gnu` from
+static.rust-lang.org, and put zig 0.13 in `scratch/` as `CC`, `CXX`, `AR`
+and `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER` through small wrapper
+scripts (`zig cc -target x86_64-linux-gnu.2.28`). Set `TMPDIR` in scratch,
+since `/tmp` is noexec. For the XS oracle, unpack the Moddable tarball at
+the `c/moddable` gitlink into `c/moddable`. For `yarn`, set
+`COREPACK_HOME` outside the slot: the slot's own `package.json` makes Node
+load corepack's `yarn.js` as ESM. That build reproduced llm's stack-height
+baseline byte for byte.
