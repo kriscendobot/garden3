@@ -1,0 +1,11 @@
+rows:
+  - arc: "maintainer"
+    elapsed_s: 81
+    host: "endolin-garden-ece02cb4"
+    id: "ironhorse-shepherd-1364"
+    level: 0
+    outcome: "failed"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-04T06:18:14Z"
