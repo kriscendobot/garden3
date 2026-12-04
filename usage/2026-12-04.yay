@@ -139,3 +139,13 @@ rows:
     role: "builder"
     source: "none"
     ts: "2026-12-04T22:30:00Z"
+  - arc: "maintainer"
+    elapsed_s: 3460
+    host: "endolin-garden-ece02cb4"
+    id: "ironhorse-proxy-callable-cache"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-04T22:46:22Z"
