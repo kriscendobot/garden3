@@ -59,3 +59,13 @@ rows:
     role: "builder"
     source: "none"
     ts: "2026-12-04T06:29:20Z"
+  - arc: "maintainer"
+    elapsed_s: 565
+    host: "endolin-garden-ece02cb4"
+    id: "ironhorse-onto-llm-1373"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-04T06:44:47Z"
