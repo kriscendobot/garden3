@@ -1,7 +1,17 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: "Shepherd Iron Horse pull request #1364 to passing CI on current llm. The maintainer: \"Please go ahead and shepherd the remaining Iron Horse pull requests.\"\n\nProject: endojs/endo-but-for-bots. PR #1364, \"feat(ironhorse): make resource-limit aborts configurable; ratchet hardened262 under both policies\", branch feat/ironhorse-resource-limit-policy, head d13fb1c78ed2c2051aacb0809978a4e0af5c020c. Its base is an old pinned snapshot of llm; bring it onto llm at f55d004cf3 (the tip after the 2026-12-02 upstream merge, #1690).\n\nA trial merge of llm into the head conflicts in: hardened262 ironhorse baselines (sloppy, strict, lockdownSloppy, lockdownStrict), rust/engine/ironhorse-262/src/bin/endot_ih.rs, rust/engine/ironhorse-262/src/xst.rs and rust/engine/ironhorse-vm/src/lib.rs.\n\n1. Merge current llm into the head (a rebase is fine if every commit survives it unchanged in purpose).\n2. Resolve conflicts. Source conflicts are resolved by understanding both sides, keeping llm's later work and this head's purpose. Generated files are regenerated, never hand-merged: snapshot goldens with the ignored test regenerate_persistence_identities in rust/engine/ironhorse-snapshot/tests/state_golden.rs; whole-tree expectations with rust/engine/ironhorse-262/scripts/expectation-shards.sh; hardened262 baselines with that package's own update script. The floor only rises: a covered case lost is a failure to fix, not a baseline to rewrite.\n3. Known trap: llm pins .node-version to 24 and records the Node 26 outcome of test/intrinsics/ThrowTypeError/intrinsic-metadata.js in packages/hardened262/baseline-overlays/node26. If this head moved that tuple to failed in baseline/sesNode/module, restore llm's two files there, or scripts/scenarios.test.js fails.\n4. Under .github/, the result must equal llm unless this head's purpose is a workflow change.\n5. Run what CI runs for the crates this head changes (rust/engine: cargo test --locked for those crates, the oracle lane with --features ironhorse-compile/parity,ironhorse-regexp/parity and RUST_MIN_STACK=33554432, cargo clippy -D warnings), and node --test packages/hardened262/scripts/scenarios.test.js. The slot has no C toolchain and only the musl Rust standard library; earlier workers built with a downloaded gnu standard library and zig as the linker, in scratch. If you cannot build, say exactly what was not run.\n6. Commit on the head's branch. Report: how each conflict was resolved, tests run and their results, and anything not verified. You have no remote: the steward pushes the branch and watches CI."
+claim:
+  at: "2026-12-04T06:17:30Z"
+  expires_at: "2026-12-04T07:28:00Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 3600
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "ironhorse-onto-llm-1364"
 level: 0
 plans: 0
