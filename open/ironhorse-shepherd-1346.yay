@@ -1,0 +1,16 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: "Shepherd Iron Horse pull request #1346 to passing CI on current llm. The maintainer: \"Please go ahead and shepherd the remaining Iron Horse pull requests.\"\n\nProject: endojs/endo-but-for-bots. PR #1346, \"perf(ironhorse): exploit frozen ordinary objects\", branch feat/ironhorse-ocap-frozen-objects, head 7694b072730bad34517db2c6000cb6d591e833f8. Its base is an old pinned snapshot of llm; bring it onto llm at f55d004cf3 (the tip after the 2026-12-02 upstream merge, #1690).\n\nA trial merge of llm into the head conflicts in: rust/engine/ironhorse-vm/src/interp/property/integrity.rs and rust/engine/ironhorse-vm/src/interp/tests.rs.\n\n1. Merge current llm into the head (a rebase is fine if every commit survives it unchanged in purpose).\n2. Resolve conflicts. Source conflicts are resolved by understanding both sides, keeping llm's later work and this head's purpose. Generated files are regenerated, never hand-merged: snapshot goldens with the ignored test regenerate_persistence_identities in rust/engine/ironhorse-snapshot/tests/state_golden.rs; whole-tree expectations with rust/engine/ironhorse-262/scripts/expectation-shards.sh; hardened262 baselines with that package's own update script. The floor only rises: a covered case lost is a failure to fix, not a baseline to rewrite.\n3. Known trap: llm pins .node-version to 24 and records the Node 26 outcome of test/intrinsics/ThrowTypeError/intrinsic-metadata.js in packages/hardened262/baseline-overlays/node26. If this head moved that tuple to failed in baseline/sesNode/module, restore llm's two files there, or scripts/scenarios.test.js fails.\n4. Under .github/, the result must equal llm unless this head's purpose is a workflow change.\n5. Run what CI runs for the crates this head changes (rust/engine: cargo test --locked for those crates, the oracle lane with --features ironhorse-compile/parity,ironhorse-regexp/parity and RUST_MIN_STACK=33554432, cargo clippy -D warnings), and node --test packages/hardened262/scripts/scenarios.test.js. The slot has no C toolchain and only the musl Rust standard library; earlier workers built with a downloaded gnu standard library and zig as the linker, in scratch. If you cannot build, say exactly what was not run.\n6. Commit on the head's branch. Report: how each conflict was resolved, tests run and their results, and anything not verified. You have no remote: the steward pushes the branch and watches CI."
+id: "ironhorse-shepherd-1346"
+level: 0
+plans: 0
+posted_at: "2026-12-04T05:06:43Z"
+posted_by: "endolin-garden-ece02cb4"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "builder"
+title: "Shepherd Iron Horse #1346 onto llm and to green"
+window_s: 3600
