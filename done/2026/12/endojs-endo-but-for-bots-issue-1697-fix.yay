@@ -1,0 +1,30 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "Fix the Iron Horse divergence in https://github.com/endojs/endo-but-for-bots/issues/1697: an array element or integer-keyed property created from the value of a `const` binding is read-only, so a later write throws `TypeError: set ?: not writable` in strict mode and is dropped in sloppy mode. XS and the specification make it writable.\n\nRequested by kriskowal in https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110. The divergence is described in that pull request's `rust/engine/benches/README.md`, section \"An Iron Horse divergence this workload found\".\n\nReproduction (seen at 458bfc56562af61c77e48102d64b112f002c1697):\n\n    'use strict';\n    const value = 7;\n    const array = [];\n    array.push(value);\n    array[0] = 8; // Iron Horse: TypeError. XS: array[0] === 8.\n\nSuspected cause: a value read from a `const` binding carries the binding's read-only slot flag, and the paths that create elements keep it, for example the `None` arm of `ordinary_index_set` in `ironhorse-vm/src/interp/property/indexed.rs`. Fix it where the flag leaks rather than at one call site, and check every path that creates an element or an integer-keyed property.\n\nStart from the project's default branch. Reproduce first with a test that fails today: strict and sloppy, `array[i] = v` and `push`, and a `const` one step removed (a maker ending `return self;` with `const self`), agreeing with XS. Then fix, show the test passing and named properties unchanged, and open a pull request that closes #1697."
+completed_at: "2026-12-05T03:55:41Z"
+cost:
+  elapsed_s: 337
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+handed_to: "endojs-endo-but-for-bots-issue-1697-fix-plan"
+handoff:
+  elapsed_s: 337
+  reason: "The fix and its test are committed but were never compiled or run. This box cannot build ironhorse-vm: the rust capability has only the musl standard library and no C linker, and ironhorse-vm depends on proc-macro crates (icu_* through displaydoc, yoke-derive) whose host build fails with E0463 cannot find crate std."
+  window_s: 2400
+id: "endojs-endo-but-for-bots-issue-1697-fix"
+level: 0
+outcome: "handed-off"
+plans: 0
+posted_at: "2026-12-05T03:46:55Z"
+posted_by: "endolin-garden-ece02cb4"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+requires:
+  - "rust"
+role: "builder"
+source: "https://github.com/endojs/endo-but-for-bots/issues/1697"
+title: "Iron Horse: make array elements made from a const binding's value writable (#1697)"
