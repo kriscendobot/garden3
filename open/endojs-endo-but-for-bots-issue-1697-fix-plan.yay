@@ -36,9 +36,6 @@ cost_under:
   tokens: 0
 envelope: "maintainer"
 generation: 1
-hold:
-  at: "2026-12-05T03:59:31Z"
-  reason: "plan"
 id: "endojs-endo-but-for-bots-issue-1697-fix-plan"
 level: 1
 plan_log:
