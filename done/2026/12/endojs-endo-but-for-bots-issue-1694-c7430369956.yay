@@ -1,0 +1,32 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "Rebase, retcon, shepherd\n"
+completed_at: "2026-12-05T02:48:28Z"
+cost:
+  elapsed_s: 271
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-1694-c7430369956"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  comment: 7430369956
+  issue: 1694
+  repo: "endojs/endo-but-for-bots"
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1694#issuecomment-7430369956"
+outcome: "done"
+plans: 0
+posted_at: "2026-12-05T02:38:51Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+report: "---\nauthor: \"steward\"\ncreated: \"2026-12-05\"\nupdated: \"2026-12-05\"\n---\n\n# endojs/endo-but-for-bots#1694: rebase, retcon, shepherd\n\nAsked by kriskowal in\nhttps://github.com/endojs/endo-but-for-bots/pull/1694#issuecomment-7430369956.\n\n## Result\n\nThe job branch `job/endojs-endo-but-for-bots-issue-1694-c7430369956/1` is\nready to push to the pull request's head,\n`chore/consolidate-ratchet-heads-2-2026-12-04`, with\n`--force-with-lease=chore/consolidate-ratchet-heads-2-2026-12-04:775fedcc30d5f6556d0078f889a9abc864f894db`.\nIts new tip is `e9e3a80f22`.\n\n**Rebase.** `llm` had moved from `456db3fe1d` to `5361fa067a`: #1619 landed\non its own (squashed, with its state goldens re-measured), plus the sandbox\nprocess-group fix #1696. The pull request was marked conflicting. The only\nconflicts were the six `state_golden*.tsv` fixtures, and they are derived.\nEvery other `rust/engine` file in the merged result matched the pull\nrequest's, so the goldens the branch had regenerated from the merged engine\n(which already included #1619) remain correct. I kept them.\n\n**Retcon.** The eight merge commits became linear commits on `llm`, one per\nhead, in the same order:\n\n| commit | head |\n|---|---|\n| `db3f4c7dee` | fix(ironhorse-vm): a revoked Proxy keeps its [[Call]] and [[Construct]] (#1608) |\n| `93a5dbe980` | fix(ironhorse-vm): typeof a revoked function proxy, revoked new.target, Proxy completions (#1607) |\n| `b11e18c160` | fix(ironhorse-vm): await reads the promise constructor; RegExp results carry index/input/groups (#1621) |\n| `dc9a718279` | fix(ironhorse-vm): strict set on string wrappers and generator links (#1612) |\n| `ff8c84cdd5` | fix(ironhorse-vm): strict computed-key stores, String wrapper edges, dynamic-function prototype flags (#1617) |\n| `f396147cfd` | fix(ironhorse-vm): the global object inherits from %Object.prototype% (#1609) |\n| `2ea7cbb117` | fix(ironhorse-vm): add the iterator dispose methods and the disposed getters (#1602) |\n| `06127c7466` | test(ironhorse): regenerate the consolidated heads' derived fixtures |\n| `447b2ace3b` | test(ironhorse-262): re-record the whole-tree shards for the consolidated heads |\n| `66d0b012d4` | test(ironhorse): re-baseline native stack heights for the consolidated heads |\n| `e9e3a80f22` | perf(ironhorse-vm): cache a Proxy's [[Call]] and [[Construct]] in its side table |\n\n- Each head commit is that merge's first-parent diff. Its message is the\n  head's own fix description followed by the merge's conflict-resolution\n  notes, with \"this merge\" changed to \"this commit\".\n- The #1619 merge became empty, because #1619 is now on `llm`, so I dropped it.\n- I kept the grouping per head instead of the retcon skill's per-package\n  grouping, because the whole diff is in `rust/engine` and one commit per\n  fix is easier to review. The three derived-file commits and the perf\n  commit stay as they were.\n- The intermediate commits are not each expected to pass on their own. As\n  in the original merges, the derived fixtures are only regenerated in\n  `06127c7466`.\n\n## What I verified\n\n- The final tree is identical to the rebased pre-retcon tree\n  (`git diff pre-retcon HEAD` is empty).\n- `rust/engine` at the new tip is byte-identical to the old head\n  `775fedcc30` (`git diff upstream/pr HEAD -- rust/engine` is empty).\n- Everything outside `rust/engine` is identical to `llm` at `5361fa067a`.\n- The old head's CI was green: 33 checks passed and 7 were skipped, including\n  `test-ironhorse`, `test-ironhorse-macos`, `test-ironhorse-oracle`,\n  `fuzz-ironhorse` and `format-ironhorse`.\n- `cargo fmt --all --check` in `rust/engine` passes.\n- `garden prose diff` flags only \"indices\" in\n  `ironhorse-262/tests/await_promise_resolve_constructor.rs`. Those lines\n  came from the heads, so I left their spelling.\n\n## What I did not verify\n\n- I ran no Rust tests. This host's toolchain has no `std` for\n  `x86_64-unknown-linux-gnu` (E0463), and an offline build cannot resolve\n  `icu_segmenter`. The argument that the branch is green is the identical\n  engine tree plus green CI on `llm` for the sandbox change. CI on the\n  pushed head is what settles it.\n\n## For the steward\n\n- Push the branch with the lease above. Then replace the pull request's\n  description with `outbox/pr-body.md`, which describes the linear history,\n  drops #1619 from the list and says that the heads now need closing by hand.\n- **Changed landing behavior:** the heads' commits are no longer ancestors\n  of the branch. Merging will not mark #1602, #1607, #1608, #1609, #1612,\n  #1617 or #1621 as merged, so close each one, citing #1694, once it lands.\n  #1619 is already merged.\n- Shepherd: watch CI on the new head. The pull request body names one known\n  flake (\"bwrap timeout and repeated cancellation reap process groups\"), and\n  #1696, now on `llm`, is the fix for it. If a lane fails, post a shepherd\n  job with the failing log.\n\nnext: none\n"
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1694#issuecomment-7430369956"
+title: "Rebase, retcon, shepherd"
