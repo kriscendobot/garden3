@@ -1,0 +1,32 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "conduct\n"
+completed_at: "2026-12-05T02:34:59Z"
+cost:
+  elapsed_s: 112
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-1696-c6199832441"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  issue: 1696
+  repo: "endojs/endo-but-for-bots"
+  review: 6199832441
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1696#pullrequestreview-6199832441"
+outcome: "done"
+plans: 0
+posted_at: "2026-12-05T02:32:24Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+report: "---\nauthor: \"steward\"\ncreated: \"2026-12-05\"\nupdated: \"2026-12-05\"\n---\n\n# Conduct endojs/endo-but-for-bots#1696: merged\n\nkriskowal approved #1696 at head `0fb080f1` and asked to \"conduct\" it\n(review 6199832441). I merged it into `llm` with a merge commit:\n`5361fa06`, parents `458bfc56` (the `llm` tip) and `0fb080f1` (the head),\nat 2026-12-05T02:34:08Z.\n\n## What I checked before merging\n\n- **Base**: the live trunk `llm`, not a frozen snapshot. The head was 0\n  commits behind `llm` (`458bfc56`) and 2 ahead, so there was nothing to\n  rebase. GitHub reported it `MERGEABLE` / `CLEAN`.\n- **Series**: two commits, a `fix(sandbox)` and its `test(sandbox)`. There\n  were no `fixup!` commits, so I left the series as it was.\n- **CI on the exact head**: every check that ran succeeded; the rest were\n  skipped by path filters. The PR body asked for several runs of\n  sandbox-drivers. It had three attempts on this head, all passing (run\n  47463008513).\n- **Approval**: kriskowal, `APPROVED`, on `0fb080f1`. No `CHANGES_REQUESTED`.\n- **Downstream**: no open PR uses `fix/sandbox-bwrap-reap-process-group` as\n  its base.\n\n## What I did\n\n- The first `gh pr merge --merge --match-head-commit 0fb080f1...` was\n  refused because the PR was still a draft. The bot had opened it as a draft,\n  and the maintainer's approval with \"conduct\" asks for it to land, so I ran\n  `gh pr ready 1696` and merged again with the same pin.\n- I did not delete the head branch `fix/sandbox-bwrap-reap-process-group`.\n  Nothing depends on it, so it can be removed.\n- I made no code change, so this job has no project checkout and no commits.\n  I ran no local tests: the merge rests on CI for the exact head.\n\n## Unblocked downstream\n\nNone that I found.\n"
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1696#pullrequestreview-6199832441"
+title: "conduct"
