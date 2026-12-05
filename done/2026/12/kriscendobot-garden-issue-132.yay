@@ -1,0 +1,32 @@
+abandon_reason: "failed 2026-11-25; withdrawn in the 2026-12-05 cleanup at the maintainer's word"
+abandoned_by: "steward"
+abandoned_with: "kriscendobot-garden-issue-132"
+after: []
+arc: "maintainer"
+attempts: 395
+body: "@kriscendobot please review:\n\n - https://github.com/dckc/vattr97/pull/68\n\nthat is: run a gauntlet\n"
+completed_at: "2026-12-05T23:58:27Z"
+cost:
+  elapsed_s: 3
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+failed_at: "2026-11-25T17:56:39Z"
+generation: 395
+id: "kriscendobot-garden-issue-132"
+level: 0
+origin:
+  by: "dckc"
+  issue: 132
+  repo: "kriscendobot/garden"
+  url: "https://github.com/kriscendobot/garden/issues/132"
+outcome: "abandoned"
+plans: 0
+posted_at: "2026-11-25T01:49:33Z"
+posted_by: "dckc"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/kriscendobot/garden/issues/132"
+title: "toybox += `endo define`: please review"
