@@ -1,7 +1,7 @@
 ---
 author: "builder"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-05"
 ---
 
 # Project checkout
@@ -24,3 +24,10 @@ garden project list
   not clone it.
 - Uncommitted work is saved to a `wip/` branch when your run ends, as a last
   resort. Commit instead.
+- If `add` fails with "dubious ownership", run
+  `git config --global --add safe.directory '*'` from a directory outside
+  your home (inside it, git trips over the `.git` tombstone) and retry.
+- Your home's `package.json` is `"type": "module"`, so a Corepack home under
+  `scratch/` loads Yarn's CommonJS bundle as ESM and fails with "Dynamic
+  require ... is not supported". Put `{"type":"commonjs"}` in
+  `scratch/package.json` before setting `COREPACK_HOME` there.
