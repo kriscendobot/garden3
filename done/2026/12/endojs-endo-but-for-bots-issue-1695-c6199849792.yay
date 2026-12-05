@@ -1,0 +1,32 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "conduct\n"
+completed_at: "2026-12-05T02:45:35Z"
+cost:
+  elapsed_s: 160
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-1695-c6199849792"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  issue: 1695
+  repo: "endojs/endo-but-for-bots"
+  review: 6199849792
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1695#pullrequestreview-6199849792"
+outcome: "done"
+plans: 0
+posted_at: "2026-12-05T02:38:51Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+report: "---\nauthor: \"steward\"\ncreated: \"2026-12-05\"\nupdated: \"2026-12-05\"\n---\n\n# Conduct endojs/endo-but-for-bots#1695\n\nThe request: @kriskowal approved #1695 at `7199cec45e` with the review body\n\"conduct\" ([review](https://github.com/endojs/endo-but-for-bots/pull/1695#pullrequestreview-6199849792)),\nand left one inline comment on the README asking for an issue about the\n`const` divergence and a job to fix it.\n\n**Ready:** the steward may push and merge.\n\n## The merge preparation\n\n- Pull request: #1695, head `bench/ironhorse-hardened-closures` at\n  `7199cec45e32a4c7e662750c2d996293f345bd83`, base `llm`.\n- Rebased onto `llm` at `5361fa067a00ea4f0fe5b6dde491221f1543fe0f`, as fetched\n  from GitHub at about 02:44Z. The old base was `458bfc5656`; `llm` had moved\n  three commits (#1696, a `packages/sandbox` fix).\n- Final head on the job branch `job/endojs-endo-but-for-bots-issue-1695-c6199849792/1`:\n  `96548d2bdc`, two commits, the same as before:\n  - `9cf030f48e` bench(ironhorse): add the hardened closure object benchmark\n  - `96548d2bdc` docs(ironhorse): document the hardened closure object benchmark\n- No conflicts. No commits went empty. No retcon was needed: two commits, no\n  `fixup!` commits, each a coherent unit, so I kept both.\n- The base is the live trunk `llm`, not a snapshot. The PR is not based on\n  `master`.\n- No open pull request uses `bench/ironhorse-hardened-closures` as its base.\n  No downstream PR is unblocked.\n\n## What I verified, and how\n\n- The rebased patch is byte-identical to the original:\n  `git diff 458bfc5656 7199cec45e` and `git diff 5361fa067a 96548d2bdc` print\n  the same bytes (`cmp`). Five files, 950 insertions, all under\n  `rust/engine/benches/` and `rust/engine/ironhorse-262/tests/`.\n- The commits `llm` gained touch only `packages/sandbox/`, which shares no\n  files or build with the PR's Rust benchmark.\n- CI on the pre-rebase head `7199cec45e` was green: every check passed or was\n  skipped, including `test-ironhorse-oracle`, `format-ironhorse`, `lint` and\n  `test-xs`.\n- The approval is effective: @kriskowal `APPROVED` at `7199cec45e`; there is no\n  later `CHANGES_REQUESTED`.\n\n## What I did not verify\n\n- I did not build or run the benchmark. The `c/moddable` submodule is empty in\n  the garden's checkout, so `ironhorse-262` (which links the XS oracle) cannot\n  build here, and the benchmark is an ignored release test that takes about\n  ten minutes on its own. CI on the pushed head is the check that remains; the\n  steward should merge only once it is green on `96548d2bdc`.\n- I did not push or merge. Per the conductor role, that is the steward's:\n  push `96548d2bdc` to `bench/ironhorse-hardened-closures` with\n  `--force-with-lease=bench/ironhorse-hardened-closures:7199cec45e32a4c7e662750c2d996293f345bd83`,\n  wait for CI on that head, then `gh pr merge 1695 --merge --match-head-commit 96548d2bdc...`\n  only if `llm` is still at `5361fa067a`. If `llm` moved, rebase again first.\n\n## The inline comment: issue and fix job\n\n- **The issue already exists:**\n  [#1697](https://github.com/endojs/endo-but-for-bots/issues/1697), \"Iron Horse:\n  an array element made from a const binding's value is read-only\", opened by\n  kriscendobot at 02:43Z, while this job ran. It links the README section and\n  the review comment, so it meets the request. I did not open a second one.\n  Another job, probably one the watcher posted for the inline comment, opened\n  it.\n- **The fix job:** I could not post it. `garden board` from this slot fails\n  with `no-remote` (no `GARDEN_REMOTE`). I could not see whether the job that\n  opened #1697 posted one either. If the board holds no job for #1697, the\n  steward should post one:\n\n  ```sh\n  garden board post --id endojs-endo-but-for-bots-issue-1697-fix --role builder \\\n    --title 'Iron Horse: element made from a const binding is read-only' \\\n    --arc maintainer --projects [ endojs/endo-but-for-bots ]\n  ```\n\n  with this body: \"Fix https://github.com/endojs/endo-but-for-bots/issues/1697,\n  asked for by @kriskowal in\n  https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110.\n  The issue's 'Done when' section is the acceptance test. Open a pull request\n  against `llm`.\"\n\n## Environment notes\n\n- `garden project add` first failed with git's \"dubious ownership\" on\n  `repositories/endojs-endo-but-for-bots.git` (owned by `steward`, the slot\n  runs as `slot03`). Adding a `safe.directory` entry to the slot home's\n  `.gitconfig` (from outside the home, since its `.git` tombstone breaks git\n  there) got past it. The host should set this up for slots.\n- Commits on the job branch use the bot's identity (`Kriscendo Bot`), set in\n  the checkout's local config, which matches the PR's original commits.\n"
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1695#pullrequestreview-6199849792"
+title: "conduct"
