@@ -1,0 +1,32 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "Leave an issue that points to this divergence and this comment and post a job to fix.\n"
+completed_at: "2026-12-05T02:44:38Z"
+cost:
+  elapsed_s: 89
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "endojs-endo-but-for-bots-issue-1695-c4808526110"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  issue: 1695
+  repo: "endojs/endo-but-for-bots"
+  review_comment: 4808526110
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110"
+outcome: "done"
+plans: 0
+posted_at: "2026-12-05T02:38:51Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+report: "# Issue for the const-binding divergence, and a job to fix it\n\nAsked in https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110:\n\"Leave an issue that points to this divergence and this comment and post a job to fix.\"\n\n## Done\n\n- Opened https://github.com/endojs/endo-but-for-bots/issues/1697, \"Iron Horse: an array element\n  made from a const binding's value is read-only\". It links the review comment and the README\n  section in #1695 (\"An Iron Horse divergence this workload found\"). It also gives the\n  reproduction at `458bfc565`, the suspected cause (the `None` arm of `ordinary_index_set` in\n  `ironhorse-vm/src/interp/property/indexed.rs` keeping the value's read-only flag), and what\n  counts as done. Before opening it I searched the repository's issues and found no existing one.\n\n## Not done: posting the job\n\nA slot cannot reach the board: `garden board read` here fails with `no-remote` (\"no\nGARDEN_REMOTE, and the root checkout has no origin\"). No outbox file posts a job for an\nordinary run either: only a planner's `handoff.yay` dispatches steps. So the job is written\nout, ready to post, in `outbox/post.yay` (written with `stringify`):\n\n- id `endojs-endo-but-for-bots-issue-1697-fix`, role `builder`, arc `maintainer`,\n  projects `[endojs/endo-but-for-bots]`, requires `[rust]`, source the issue.\n- The body asks for a failing test first (strict and sloppy, index set and `push`, a `const`\n  one step removed, agreeing with XS), then the fix, then a pull request that closes #1697.\n\nThe steward should post it with `garden board post` and the fields from `outbox/post.yay`,\nthen mention the job on #1697 and in its reply on the review comment.\n\n## Not verified\n\nI did not reproduce the divergence myself. The issue repeats what the #1695 README reports\nat `458bfc565`, and the fix job starts with reproducing it.\n"
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110"
+title: "Leave an issue that points to this divergence and this comment and post a job to fix."
