@@ -119,3 +119,13 @@ rows:
     role: "builder"
     source: "none"
     ts: "2026-12-05T05:19:08Z"
+  - arc: "maintainer"
+    elapsed_s: 171
+    host: "endolin-garden-ece02cb4"
+    id: "endojs-endo-but-for-bots-issue-1697-pr"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-05T05:25:28Z"
