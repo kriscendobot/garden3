@@ -1,0 +1,25 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: `
+  conduct
+
+id: "endojs-endo-but-for-bots-issue-1696-c6199832441"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  issue: 1696
+  repo: "endojs/endo-but-for-bots"
+  review: 6199832441
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1696#pullrequestreview-6199832441"
+plans: 0
+posted_at: "2026-12-05T02:32:24Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1696#pullrequestreview-6199832441"
+title: "conduct"
