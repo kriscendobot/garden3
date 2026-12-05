@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-03"
+updated: "2026-11-17"
 ---
 
 # Plot brief
@@ -14,7 +14,6 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- A slot has no C compiler or system linker and only the musl Rust std, so
-  crates with build scripts or proc macros (such as endo's `rust/engine`) do
-  not build there. Check with `cargo test --no-run` before planning to verify
-  in the slot.
+- A steward job run in a slot cannot reach the board (`garden board` fails with
+  `no-remote`). To post a job, leave its record in `outbox/post.yay`, written
+  with `stringify`, and ask for it in `outbox/report.md`.
