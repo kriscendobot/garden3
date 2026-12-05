@@ -1,0 +1,19 @@
+after:
+  - "endojs-endo-but-for-bots-issue-1697-audit"
+arc: "maintainer"
+attempts: 0
+body: "Start from the branch `job/endojs-endo-but-for-bots-issue-1697-audit/1` of endojs/endo-but-for-bots, which the step endojs-endo-but-for-bots-issue-1697-audit left (it builds on `job/endojs-endo-but-for-bots-issue-1697-fix/1`; if that step committed nothing, start from job/endojs-endo-but-for-bots-issue-1697-fix/1 at d513ba98ae). Read its report and commits; if it reported a failure it could not fix, stop and report that. The chain before it was the steps endojs-endo-but-for-bots-issue-1697-red (tests shown failing without the fix), -green (fix passing, full suite, fmt, clippy) and -audit (other paths checked) finished. Read their reports and commits; if any did not prove its part, say so and stop rather than prepare a pull request on an unproven change.\n\n1. Read the project's contribution rules (CONTRIBUTING.md, rust/engine/README.md, and whether rust/engine/CHANGELOG.md takes an entry for a fix like this) and follow them. Add the changelog entry if the project expects one.\n2. Update the divergence note in rust/engine/benches/README.md, section \"An Iron Horse divergence this workload found\", if that section is on the default branch (it came with pull request #1695; if #1695 has not merged, leave it and say so).\n3. Run `garden prose diff 458bfc5656` in the checkout and fix what is real.\n4. Write the pull request title and body to outbox/pull-request.md: the title \"fix(ironhorse-vm): elements made from a const binding's value are writable\"; the body says the cause (a const binding's XS_DONT_SET_FLAG rode onto the stack from get_local and resolve_frame_get, and the element-creating paths kept it), the fix, the tests and what each step verified (failing before, passing after, full suite, fmt, clippy, the audit's list), credits kriskowal's request in https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110, and ends with \"Closes #1697.\" This job has no GitHub credential: do not push or open the pull request; the steward or maintainer opens it from the branch. If your job lends github, open it with `gh pr create` against the default branch instead, from the pushed branch the steward provides.\n\nDone: your job branch, holding every step's commits, is ready to open, outbox/pull-request.md holds the title and body, and outbox/report.md says what is verified and by which step."
+id: "endojs-endo-but-for-bots-issue-1697-pr"
+level: 0
+plans: 0
+posted_at: "2026-12-05T03:59:31Z"
+posted_by: "endojs-endo-but-for-bots-issue-1697-fix-plan"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "builder"
+source: "https://github.com/endojs/endo-but-for-bots/issues/1697"
+step_of: "endojs-endo-but-for-bots-issue-1697-fix-plan"
+step_of_plan: 1
+title: "Iron Horse #1697: prepare the pull request that closes it"

@@ -1,0 +1,18 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: "Start from the branch `job/endojs-endo-but-for-bots-issue-1697-fix/1` of endojs/endo-but-for-bots, in the garden's repository. It holds two commits on the default-branch base 458bfc5656: 40f205bf42 adds rust/engine/ironhorse-vm/tests/const_binding_value_writable.rs (strict and sloppy array[i] = v, push, an array literal, a closed-over const, a const one step removed through a maker ending `return self`, integer keys on an ordinary object, NaN, undefined and frozen-property sources, named properties unchanged, the const binding itself still read-only); d513ba98ae makes get_local and resolve_frame_get in interp/environment.rs return Slot::of(kind, value), and gives a new element flag 0 in array_item_set and the CreateDataProperty arm of the ordinary index store in interp/property/indexed.rs. None of it has been compiled or run: the previous host had only the musl standard library and no C linker. If `garden project add` puts you on another branch, check out job/endojs-endo-but-for-bots-issue-1697-fix/1 (or reset your job branch to d513ba98ae) before you begin.\n\nCheck out 40f205bf42 (tests only, no fix) detached and run `cargo test -p ironhorse-vm --test const_binding_value_writable` in rust/engine. Record which tests fail and which pass. The push and array[i] = v cases, strict and sloppy, and the maker ending `return self` must fail; if they do not, the test does not reproduce #1697 and that is the finding: say so and stop. The NaN, undefined and frozen-property cases may already pass; if they do, edit the test file's comments so they do not claim those cases are load-bearing, and commit that on your job branch on top of d513ba98ae (not on 40f205bf42), with the fix in place.\n\nBuilding: rust/engine has a rust-toolchain.toml; CI runs `cargo test --locked` and `cargo +1.88.0 fmt --manifest-path rust/engine/Cargo.toml --all -- --check` (.github/workflows/ci.yml). If the host target fails to link for lack of a C linker or a host standard library, try `--target x86_64-unknown-linux-musl` (or the aarch64 one), with `-C linker=rust-lld` in RUSTFLAGS if cc is missing. If nothing builds, stop early and report exactly what failed; do not claim a result you did not see.\n\nDone: outbox/report.md lists every test in the file as failing or passing at 40f205bf42, with the command and its output summary, and names any commit you made."
+id: "endojs-endo-but-for-bots-issue-1697-red"
+level: 0
+plans: 0
+posted_at: "2026-12-05T03:59:31Z"
+posted_by: "endojs-endo-but-for-bots-issue-1697-fix-plan"
+priority: 5
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "builder"
+source: "https://github.com/endojs/endo-but-for-bots/issues/1697"
+step_of: "endojs-endo-but-for-bots-issue-1697-fix-plan"
+step_of_plan: 1
+title: "Iron Horse #1697: show the new tests fail without the fix"
