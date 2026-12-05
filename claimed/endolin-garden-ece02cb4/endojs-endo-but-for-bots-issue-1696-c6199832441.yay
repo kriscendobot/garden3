@@ -1,9 +1,19 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: `
   conduct
 
+claim:
+  at: "2026-12-05T02:32:48Z"
+  expires_at: "2026-12-05T03:23:18Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "endojs-endo-but-for-bots-issue-1696-c6199832441"
 lends:
   - "github"
