@@ -1,0 +1,25 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: `
+  Leave an issue that points to this divergence and this comment and post a job to fix.
+
+id: "endojs-endo-but-for-bots-issue-1695-c4808526110"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  issue: 1695
+  repo: "endojs/endo-but-for-bots"
+  review_comment: 4808526110
+  url: "https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110"
+plans: 0
+posted_at: "2026-12-05T02:38:51Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110"
+title: "Leave an issue that points to this divergence and this comment and post a job to fix."
