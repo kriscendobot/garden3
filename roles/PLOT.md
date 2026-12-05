@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-04"
+updated: "2026-12-05"
 ---
 
 # Plot brief
@@ -14,9 +14,16 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Building endo-but-for-bots `rust/engine` in a slot: copy the Rust toolchain
-  into scratch and add the downloaded x86_64-unknown-linux-gnu `rust-std`; use
-  `zig cc -target x86_64-linux-gnu.2.28` as linker and `CC` (and `zig ar` as `AR`) through a wrapper
-  that drops `--target=` arguments; `xs-oracle` (and so clippy) needs the pinned
-  Moddable `xs/` tree, which a codeload archive of the pinned commit provides.
-  Put `{"type":"commonjs"}` in `COREPACK_HOME` if it sits under the slot.
+
+## Lessons
+
+- Rust on a slot host with only the musl std and no `cc`: download the
+  matching `rust-std-<version>-x86_64-unknown-linux-gnu` from
+  static.rust-lang.org into a scratch sysroot beside the musl one, and set
+  `RUSTC_WRAPPER` to a script that adds `--sysroot` and `-C linker=rust-lld`.
+  Host crates (proc-macros) then link against the system's glibc `.so` files
+  through symlinks named `libc.so` and so on; build scripts compile for musl.
+  Run `cargo test --target x86_64-unknown-linux-musl` with `LD_LIBRARY_PATH`
+  set to the gnu std's lib directory.
+- Never share one `CARGO_TARGET_DIR` between two checkouts of the same
+  workspace: cargo counts the second as fresh and runs the first one's code.
