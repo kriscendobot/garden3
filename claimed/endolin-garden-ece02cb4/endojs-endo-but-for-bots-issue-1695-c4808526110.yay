@@ -1,9 +1,19 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: `
   Leave an issue that points to this divergence and this comment and post a job to fix.
 
+claim:
+  at: "2026-12-05T02:42:40Z"
+  expires_at: "2026-12-05T03:33:10Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "endojs-endo-but-for-bots-issue-1695-c4808526110"
 lends:
   - "github"
