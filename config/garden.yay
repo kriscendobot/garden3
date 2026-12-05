@@ -92,7 +92,7 @@ quiescence:
   cadence_days: 7
   journal_retention_months: 6
 slots:
-  count: 4
+  count: 8
   uid_base: 2000
 upstream:
   garden:

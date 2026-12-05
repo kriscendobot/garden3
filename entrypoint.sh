@@ -22,7 +22,7 @@ ROOT="${GARDEN_ROOT:?the launcher sets GARDEN_ROOT to the mounted checkout}"
 CAP="${GARDEN_CAP_ROOT:-/opt/garden/cap}"
 STATE="$ROOT/.garden-state"
 SLOTS="${GARDEN_SLOTS:-$ROOT/slots}"
-COUNT="${GARDEN_SLOT_COUNT:-4}"
+COUNT="${GARDEN_SLOT_COUNT:-8}"
 UID_BASE="${GARDEN_SLOT_UID_BASE:-2000}"
 say() { printf 'entrypoint: %s\n' "$*" >&2; }
 die() { say "ERROR: $*"; exit 1; }

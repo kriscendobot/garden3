@@ -50,7 +50,7 @@ create() {
     --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add KILL \
     --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges=false \
     --tmpfs /tmp --tmpfs /run \
-    -e GARDEN_ROOT="$HERE" -e GARDEN_HOST="$NAME" -e GARDEN_SLOT_COUNT="${GARDEN_SLOT_COUNT:-4}" \
+    -e GARDEN_ROOT="$HERE" -e GARDEN_HOST="$NAME" -e GARDEN_SLOT_COUNT="${GARDEN_SLOT_COUNT:-8}" \
     -v "$HERE:$HERE" $common_mount -v "garden-cap-$id8:/opt/garden/cap" \
     "$IMAGE" supervise
 }
