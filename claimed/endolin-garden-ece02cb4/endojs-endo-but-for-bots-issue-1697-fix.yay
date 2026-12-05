@@ -1,7 +1,17 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: "Fix the Iron Horse divergence in https://github.com/endojs/endo-but-for-bots/issues/1697: an array element or integer-keyed property created from the value of a `const` binding is read-only, so a later write throws `TypeError: set ?: not writable` in strict mode and is dropped in sloppy mode. XS and the specification make it writable.\n\nRequested by kriskowal in https://github.com/endojs/endo-but-for-bots/pull/1695#discussion_r4808526110. The divergence is described in that pull request's `rust/engine/benches/README.md`, section \"An Iron Horse divergence this workload found\".\n\nReproduction (seen at 458bfc56562af61c77e48102d64b112f002c1697):\n\n    'use strict';\n    const value = 7;\n    const array = [];\n    array.push(value);\n    array[0] = 8; // Iron Horse: TypeError. XS: array[0] === 8.\n\nSuspected cause: a value read from a `const` binding carries the binding's read-only slot flag, and the paths that create elements keep it, for example the `None` arm of `ordinary_index_set` in `ironhorse-vm/src/interp/property/indexed.rs`. Fix it where the flag leaks rather than at one call site, and check every path that creates an element or an integer-keyed property.\n\nStart from the project's default branch. Reproduce first with a test that fails today: strict and sloppy, `array[i] = v` and `push`, and a `const` one step removed (a maker ending `return self;` with `const self`), agreeing with XS. Then fix, show the test passing and named properties unchanged, and open a pull request that closes #1697."
+claim:
+  at: "2026-12-05T03:49:29Z"
+  expires_at: "2026-12-05T04:39:59Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "endojs-endo-but-for-bots-issue-1697-fix"
 level: 0
 plans: 0
