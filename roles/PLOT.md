@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-04"
+updated: "2026-12-05"
 ---
 
 # Plot brief
@@ -14,8 +14,10 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- If `garden project add` fails with git's "dubious ownership", run it with
-  `GIT_CONFIG_GLOBAL` set to a scratch file holding `[safe] directory = *`.
-- To build Rust with a C dependency here, copy the toolchain into `scratch/`,
-  add the downloaded gnu `rust-std`, and use `zig cc` as `CC` and linker with
-  `TMPDIR` in scratch; drop rustc's `--target=` flag before passing to zig.
+- If Rust builds fail with "can't find crate for `std`" and then "linker
+  `cc` not found", the Rust capability has only the musl standard library
+  and the host has no linker. Download the matching official
+  `rust-std-<version>-x86_64-unknown-linux-gnu` into `scratch/sysroot` and
+  build with `RUSTFLAGS=--sysroot=...`, with a `cc` on `PATH` that runs
+  `zig cc -target x86_64-linux-gnu.2.28`. The capability has no `rustdoc`
+  either, so doctests cannot run: pass `--lib --bins --tests`.
