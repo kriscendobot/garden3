@@ -1,0 +1,11 @@
+rows:
+  - arc: "maintainer"
+    elapsed_s: 2770
+    host: "endolin-garden-ece02cb4"
+    id: "ironhorse-serial-1609"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-05T00:49:42Z"
