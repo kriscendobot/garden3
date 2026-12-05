@@ -39,3 +39,13 @@ rows:
     role: "steward"
     source: "none"
     ts: "2026-12-05T02:34:48Z"
+  - arc: "maintainer"
+    elapsed_s: 89
+    host: "endolin-garden-ece02cb4"
+    id: "endojs-endo-but-for-bots-issue-1695-c4808526110"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "steward"
+    source: "none"
+    ts: "2026-12-05T02:44:34Z"
