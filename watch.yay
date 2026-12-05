@@ -4,9 +4,9 @@ reports:
     repo: "kriscendobot/garden"
 repos:
   "endojs/endo-but-for-bots":
-    cursor: "2026-12-05T02:49:22Z"
+    cursor: "2026-12-05T04:43:30Z"
     seen:
-      - 7430577051
+      - 7432062551
   "kriscendobot/cosgov":
     cursor: "2026-11-18T03:18:32Z"
     seen: []
