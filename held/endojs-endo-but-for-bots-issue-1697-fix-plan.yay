@@ -1,5 +1,4 @@
-after:
-  - "endojs-endo-but-for-bots-issue-1697-pr"
+after: []
 arc: "maintainer"
 attempts: 1
 body: `
@@ -32,8 +31,8 @@ cost:
   engagements: 1
   tokens: 0
 cost_under:
-  elapsed_s: 3944
-  engagements: 4
+  elapsed_s: 4115
+  engagements: 5
   tokens: 0
 envelope: "maintainer"
 generation: 1
@@ -64,8 +63,7 @@ replaces: "endojs-endo-but-for-bots-issue-1697-fix"
 requires: []
 role: "planner"
 source: "https://github.com/endojs/endo-but-for-bots/issues/1697"
-steps:
-  - "endojs-endo-but-for-bots-issue-1697-pr"
+steps: []
 title: "Plan the rest of: Iron Horse: make array elements made from a const binding's value writable (#1697)"
 under:
   endojs-endo-but-for-bots-issue-1697-audit:
@@ -75,6 +73,9 @@ under:
     level: 0
     step: true
   endojs-endo-but-for-bots-issue-1697-green:
+    level: 0
+    step: true
+  endojs-endo-but-for-bots-issue-1697-pr:
     level: 0
     step: true
   endojs-endo-but-for-bots-issue-1697-red:
