@@ -1,9 +1,19 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: `
   It was? Who’s word?
 
+claim:
+  at: "2026-12-06T05:01:32Z"
+  expires_at: "2026-12-06T05:52:02Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "kriscendobot-garden-issue-132-c7451908971"
 lends:
   - "github"
