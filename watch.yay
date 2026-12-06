@@ -1,4 +1,7 @@
-reports: []
+reports:
+  - issue: 132
+    job: "kriscendobot-garden-issue-132-c7451908971"
+    repo: "kriscendobot/garden"
 repos:
   "endojs/endo-but-for-bots":
     cursor: "2026-12-06T03:10:31Z"
@@ -18,9 +21,9 @@ repos:
     seen:
       - 6252986718
   "kriscendobot/garden":
-    cursor: "2026-12-05T23:58:50Z"
+    cursor: "2026-12-06T04:59:10Z"
     seen:
-      - 7447984064
+      - 7451908971
   "kriscendobot/garden-book":
     cursor: "2026-11-04T05:59:59Z"
     seen:

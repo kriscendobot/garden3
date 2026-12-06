@@ -1,0 +1,25 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: `
+  It was? Who’s word?
+
+id: "kriscendobot-garden-issue-132-c7451908971"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  comment: 7451908971
+  issue: 132
+  repo: "kriscendobot/garden"
+  url: "https://github.com/kriscendobot/garden/issues/132#issuecomment-7451908971"
+plans: 0
+posted_at: "2026-12-06T05:00:01Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+requires: []
+role: "steward"
+source: "https://github.com/kriscendobot/garden/issues/132#issuecomment-7451908971"
+title: "It was? Who’s word?"
