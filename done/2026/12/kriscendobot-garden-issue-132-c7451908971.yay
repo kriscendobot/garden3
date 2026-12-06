@@ -1,0 +1,32 @@
+after: []
+arc: "maintainer"
+attempts: 1
+body: "It was? Who’s word?\n"
+completed_at: "2026-12-06T05:03:31Z"
+cost:
+  elapsed_s: 111
+  engagements: 1
+  tokens: 0
+envelope: "maintainer"
+generation: 1
+id: "kriscendobot-garden-issue-132-c7451908971"
+lends:
+  - "github"
+level: 0
+origin:
+  by: "kriskowal"
+  comment: 7451908971
+  issue: 132
+  repo: "kriscendobot/garden"
+  url: "https://github.com/kriscendobot/garden/issues/132#issuecomment-7451908971"
+outcome: "done"
+plans: 0
+posted_at: "2026-12-06T05:00:01Z"
+posted_by: "kriskowal"
+priority: 5
+projects: []
+report: "---\nauthor: \"steward\"\ncreated: \"2026-12-06\"\nupdated: \"2026-12-06\"\n---\n\n# Whose word abandoned `kriscendobot-garden-issue-132`?\n\nI could not find out, and the garden did not write it where you can see it.\n\n**What happened.** The abandonment was not made by a comment on this issue:\nno one wrote `@kriscendobot abandon` here. It was made on the host with\n`garden board abandon`, and the steward posted the result at\n2026-12-05T23:58:50Z. The phrase \"failed 2026-11-25; withdrawn in the\n2026-12-05 cleanup at the maintainer's word\" is the `--reason` text that\nwhoever ran the command typed in. It claims a maintainer's word without\nnaming one.\n\n**Where the name should be.** The archive record of an abandoned job has an\n`abandoned_by` field (`src/board.js:653`). Two gaps keep it from answering:\n\n1. `--by` is optional on `garden board abandon`. Without it, `by` defaults to\n   the host's name (`src/boardService.js:183`), here\n   `endolin-garden-ece02cb4`, so the record may name a machine, not a person.\n2. The steward's post leaves `abandoned_by` out. It prints only the outcome\n   and the reason (`src/steward.js:144`).\n\n**What I could not check.** This job's home cannot read the board or the\n`archive` branch, and neither is on GitHub, so I did not see the record's\n`abandoned_by`. A maintainer on the host can read it from the archive's\n`done/2026/12/` record for this job. If it names the host, no record says\nwhose word it was. In that case, the session that ran the 2026-12-05\ncleanup is the only source.\n\n**What I changed.** A note in the job-board skill\n(`skills/job-board/SKILL.md`): a release or abandon done for a maintainer\ntakes `--by <their login>`.\n\n**What should follow, as a shed change** (I cannot land one from a slot):\n\n- Make the steward's post name who did it: `` `<id>` was abandoned by\n  <abandoned_by>: <reason> ``.\n- Make `--by` required for `garden board abandon` and `garden board release`\n  from the command line, so a person is always on record. The watcher already\n  passes the comment's author.\n\nIf the job should not have been abandoned, `@kriscendobot release\nkriscendobot-garden-issue-132` will not work now, because it is off the board.\nPost a new request here, and it will review the pull request's current head.\n"
+requires: []
+role: "steward"
+source: "https://github.com/kriscendobot/garden/issues/132#issuecomment-7451908971"
+title: "It was? Who’s word?"
