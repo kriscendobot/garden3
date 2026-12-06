@@ -27,8 +27,12 @@ export const loadBoard = tree => {
       if (f.endsWith('.yay')) jobs[f.slice(0, -4)] = { where: 'claimed', host, job: parse(tree.read(`claimed/${host}/${f}`), f) };
     }
   }
+  const schedules = {};
+  for (const f of tree.list('schedules')) {
+    if (f.endsWith('.yay')) schedules[f.slice(0, -4)] = parse(tree.read(`schedules/${f}`), f);
+  }
   const q = tree.readIf('quiescence.yay');
-  return { jobs, quiescence: q ? parse(q, 'quiescence.yay') : { phase: 'idle' } };
+  return { jobs, schedules, quiescence: q ? parse(q, 'quiescence.yay') : { phase: 'idle' } };
 };
 
 const pathOf = (id, e) => (e.where === 'claimed' ? `claimed/${e.host}/${id}.yay` : `${e.where}/${id}.yay`);
@@ -39,6 +43,9 @@ export const saveBoard = (tree, board) => {
   const have = [...DIRS, 'claimed'].flatMap(d => tree.walk(d).map(f => `${d}/${f}`)).filter(f => f.endsWith('.yay'));
   for (const f of have) if (!want.has(f)) tree.remove(f);
   for (const [f, text] of want) if (tree.readIf(f) !== text) tree.write(f, text);
+  const plans = new Map(Object.entries(board.schedules ?? {}).map(([id, s]) => [`schedules/${id}.yay`, stringify(s)]));
+  for (const f of tree.list('schedules')) if (f.endsWith('.yay') && !plans.has(`schedules/${f}`)) tree.remove(`schedules/${f}`);
+  for (const [f, text] of plans) if (tree.readIf(f) !== text) tree.write(f, text);
   for (const d of DIRS) if (!tree.exists(`${d}/.gitkeep`)) tree.write(`${d}/.gitkeep`, '');
 };
 
@@ -71,6 +78,22 @@ export const makeBoardService = ({ shards, host, clock, config = {}, owner = 'bo
   return harden({
     /** Post a job: {id, role, title, body?, arc?, after?, requires?, projects?, plot?, priority?, hold?, source?}. */
     post: async spec => (await change(`post(${spec.id}) ${spec.role}`, b => rules.post(b, { by: host, ...spec }, clock.now()))).result === true,
+
+    /** Schedule a job: {id, every_s, job}. The sweep posts it when due (rules.schedule). */
+    schedule: async spec => (await change(`schedule(${spec.id}) every ${spec.every_s}s`, b => rules.schedule(b, { by: host, ...spec }, clock.now()))).result === true,
+    unschedule: async id => (await change(`unschedule(${id})`, b => rules.unschedule(b, id))).result === true,
+
+    /** Archived jobs whose id starts with `prefix`, newest first: {id, outcome, completed_at, title}. */
+    settled: async (prefix, { limit = 30 } = {}) => {
+      archive.sync();
+      return archive.tree
+        .walk('done')
+        .filter(f => f.endsWith('.yay') && f.slice(f.lastIndexOf('/') + 1).startsWith(prefix))
+        .map(f => parse(archive.tree.read(`done/${f}`), f))
+        .map(r => ({ id: r.id, outcome: r.outcome, completed_at: r.completed_at ?? '', title: r.title ?? '' }))
+        .sort((a, b) => (a.completed_at < b.completed_at ? 1 : -1))
+        .slice(0, limit);
+    },
 
     /**
      * Claim the next job this host may run; the accepted push is the claim.

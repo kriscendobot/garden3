@@ -1,7 +1,7 @@
 ---
 author: "designer"
 created: "2026-11-17"
-updated: "2026-11-22"
+updated: "2026-12-06"
 ---
 
 # The job board
@@ -24,7 +24,7 @@ Fields: `id`, `role`, `title`, `body` (a block string: what the worker reads),
 `arc` (the envelope it draws on: an arc, `maintainer` or `foreman`;
 [budget.md](budget.md)), `tier` (a model tier from `config/garden.yay`
 `worker.tiers`, such as `mentat`, posted only when a maintainer asks), `priority` (0 soonest to 9), `after`, `requires`, `projects`, `plot`,
-`window_s`, `posted_at`, `posted_by`, `source`; then what the board maintains:
+`window_s`, `posts`, `fetch`, `schedule` (§ Schedules), `posted_at`, `posted_by`, `source`; then what the board maintains:
 `level`, `steps`, `under`, `abandoned`, `planner`, `replaces`, `plans`,
 `plan_log`, `origin`, `cost`,
 `cost_under`, `attempts`, `generation`, `claim` (a lease: `at`, `generation`,
@@ -53,7 +53,43 @@ withdraws it. A dependency cycle is refused when it would be created.
 | `plan` | a planner dispatches the remaining steps as its children |
 | `release` | back to `open/`: a requeue, or a maintainer's go-ahead on a held or failed job |
 | `abandon` | back-tracks a job and its subtree |
-| `sweep` | deterministic upkeep, on every host: reopen a job whose steps are done, drop a claim the archive already has, expire every claim whose lease has run out ([deadlines.md](deadlines.md)) |
+| `sweep` | deterministic upkeep, on every host: reopen a job whose steps are done, drop a claim the archive already has, expire every claim whose lease has run out ([deadlines.md](deadlines.md)), post every schedule's job that is due |
+| `schedule`, `unschedule` | set or remove a job the board posts on a cadence (below) |
+| `settled(prefix)` | the archived jobs whose ids start with a prefix, newest first |
+
+## Schedules
+
+A schedule is `schedules/<id>.yay` beside the jobs: `every_s` (300 or more),
+the `job` to post (checked when scheduled, as `post` checks it), and `last`,
+the instance last posted. The sweep posts `<id>-<yyyymmddthhmm>`, carrying
+`schedule: <id>`, when `every_s` has passed since the last and no instance is
+open, held or claimed. So a slow instance delays the next and two never run
+at once; a failed instance stays in `failed/` and does not stop the next.
+Scheduling an id again replaces its job and cadence.
+
+Three fields exist for a scheduled job that keeps other work going (the
+[press](../roles/press/AGENT.md)), and any job may be posted with them:
+
+- `posts`: `{prefix, tiers, max}`, a grant to post jobs. The run lists jobs
+  in `outbox/post.yay`; when it settles as done, dispatch posts those whose
+  id starts with `prefix`, whose tier (if any) is in `tiers`, at most `max`,
+  on the run's own arc, keeping only `id`, `role`, `title`, `body`, `tier`,
+  `projects`, `requires`, `after`, `fetch`, `priority` and `window_s`. A posted
+  job never carries a grant or a lent credential. What is refused is logged
+  and noted in the journal. Only a poster on the steward's side sets `posts`:
+  the watcher does not, and a plan's steps do not inherit it. A grant that
+  names `mentat` is a maintainer's standing word for that tier, for those ids.
+- Before such a job runs, dispatch lays `inputs/board.yay` (the jobs under
+  its prefix on the board, and those settled) and `inputs/harvest/<id>/`
+  (each settled job's `harvest.yay` and the text files of its outbox) in its
+  home, since a slot reaches neither the board nor the harvest.
+- `fetch`: branches of the job's projects that dispatch fetches into the
+  mirror before the job runs, so it starts from today's base. Name base
+  branches only: a pull request's head is published under a lease against
+  the head the mirror last saw ([pull-requests.md](pull-requests.md)).
+
+Built and tested (`test/schedule.test.js`). Not built: a schedule's cost
+against its arc is only the sum of its instances', with no cap of its own.
 
 Claim order is the arc's rank on the slate, then lowest level, then priority,
 then age. A job is skipped when it requires a capability the host has not

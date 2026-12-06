@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-11-27"
+updated: "2026-12-06"
 ---
 
 # Common brief
@@ -32,6 +32,9 @@ garden.
   what the garden does not have. Leave pushing your job's branch and
   posting your report to the steward, which does both when you finish. Never
   copy the login anywhere: anything carried out that holds it is refused.
+- You cannot post a job, unless `JOB.yay` has `posts`: then the jobs you
+  list in `outbox/post.yay` are posted when you finish, within that grant
+  ([press](press/AGENT.md)). Otherwise say in your report what should follow.
 - Scratch goes in `scratch/`. It will be deleted.
 
 ## What survives you

@@ -174,6 +174,24 @@ const list = (xs, check, what) => {
  */
 export const LENDABLE = harden(['github']);
 
+const isRef = s => typeof s === 'string' && /^[A-Za-z0-9._][A-Za-z0-9._/-]*$/.test(s) && !s.includes('..') && !s.endsWith('.lock');
+
+/**
+ * A grant to post jobs (`posts`): the job may leave `outbox/post.yay`, and
+ * dispatch posts what it lists, within this grant and on the job's own arc
+ * (designs/board.md § Schedules). `prefix` is what every posted id starts
+ * with, `tiers` the tiers a posted job may name, `max` how many one run may
+ * post. Only the poster grants it; a posted job and a plan's step never
+ * carry it.
+ */
+const grant = posts => {
+  if (posts === null || typeof posts !== 'object') refuse('invalid', 'posts is {prefix, tiers?, max?}');
+  if (!isName(posts.prefix)) refuse('invalid', 'posts needs a prefix for the ids it may post');
+  const max = posts.max ?? 3;
+  if (!Number.isInteger(max) || max < 1 || max > 12) refuse('invalid', 'posts.max is 1-12');
+  return { prefix: posts.prefix, tiers: list(posts.tiers, isName, 'tier'), max };
+};
+
 /** Post a job. Returns false when a job with that id is already on the board. */
 export const post = (board, spec, now) => {
   if (!isName(spec.id)) refuse('invalid', 'a job id matches [a-z0-9][a-z0-9._-]*');
@@ -199,7 +217,11 @@ export const post = (board, spec, now) => {
   };
   const lends = list(spec.lends, x => LENDABLE.includes(x), 'credential');
   if (lends.length) job.lends = lends;
-  for (const k of ['arc', 'plot', 'tier']) {
+  if (spec.posts !== undefined) job.posts = grant(spec.posts);
+  // Branches of the job's projects to fetch into the mirror before it runs.
+  const fetch = list(spec.fetch, isRef, 'branch');
+  if (fetch.length) job.fetch = fetch;
+  for (const k of ['arc', 'plot', 'tier', 'schedule']) {
     if (spec[k]) {
       if (!isName(spec[k])) refuse('invalid', `bad ${k}`);
       job[k] = spec[k];
@@ -217,6 +239,48 @@ export const post = (board, spec, now) => {
   }
   recompute(board);
   return true;
+};
+
+/**
+ * A schedule: a job the board posts again every `every_s` seconds, as
+ * `<id>-<time>`, unless an instance of it is still open, held or claimed.
+ * Scheduling an id again replaces its job and cadence and keeps its history.
+ */
+export const schedule = (board, spec, now) => {
+  if (!isName(spec.id)) refuse('invalid', 'a schedule id matches [a-z0-9][a-z0-9._-]*');
+  if (!Number.isInteger(spec.every_s) || spec.every_s < 300) refuse('invalid', 'every_s is a whole number of seconds, 300 or more');
+  if (spec.job === null || typeof spec.job !== 'object') refuse('invalid', 'a schedule needs the job to post');
+  // The job is checked now, by posting it on an empty board, not at each due time.
+  const trial = { jobs: {} };
+  post(trial, { ...spec.job, id: spec.id, after: [], by: spec.by }, now);
+  const { id: _id, posted_at: _at, posted_by: _by, level: _l, plans: _p, attempts: _a, after: _after, ...job } = trial.jobs[spec.id].job;
+  board.schedules = board.schedules ?? {};
+  const was = board.schedules[spec.id];
+  board.schedules[spec.id] = { id: spec.id, every_s: spec.every_s, job, by: spec.by ?? 'unknown', scheduled_at: now, ...(was?.last ? { last: was.last } : {}) };
+  return true;
+};
+
+/** Remove a schedule. Its instances on the board stay. */
+export const unschedule = (board, id) => {
+  if (!board.schedules?.[id]) return false;
+  delete board.schedules[id];
+  return true;
+};
+
+const stamp = now => now.replace(/[-:]/g, '').slice(0, 13).toLowerCase();
+
+/** Post every schedule's job that is due. Returns the ids posted. */
+export const due = (board, now) => {
+  const posted = [];
+  for (const s of Object.values(board.schedules ?? {})) {
+    if (Object.values(board.jobs).some(e => e.job.schedule === s.id && e.where !== 'failed')) continue;
+    if (s.last && Date.parse(now) < Date.parse(s.last.at) + s.every_s * 1000) continue;
+    const id = `${s.id}-${stamp(now)}`;
+    if (!post(board, { ...s.job, id, schedule: s.id, by: s.by }, now)) continue;
+    s.last = { id, at: now };
+    posted.push(id);
+  }
+  return posted;
 };
 
 /**
@@ -683,6 +747,7 @@ export const sweep = (board, { isArchived, ttlSeconds = 14400, toleranceS = 300 
   for (const x of expire(board, { toleranceS, fallbackTtlS: ttlSeconds }, now)) {
     notes.push(`${x.id}: lease held by ${x.host} (generation ${x.generation}) ran out; released without waiting for the run to stop`);
   }
+  for (const id of due(board, now)) notes.push(`${id}: posted on schedule`);
   if (notes.length) recompute(board);
   return notes;
 };

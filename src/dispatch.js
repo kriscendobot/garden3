@@ -11,7 +11,7 @@
 // read from what it left in its outbox (wrapup.js): a report, a hand-off, or
 // neither. Design: designs/slots.md, designs/wrap-it-up.md.
 
-import { parse } from './yay.js';
+import { parse, stringify } from './yay.js';
 import { clockNote, outcome as classify } from './wrapup.js';
 import { scrub } from './keys.js';
 import { harden, refuse } from './harden.js';
@@ -27,6 +27,60 @@ export const argvFor = (argv, tiers, tier) => {
   const spec = tiers?.[tier];
   if (!spec?.model) refuse('unknown-tier', `no tier ${tier} in config worker.tiers`);
   return [...argv.slice(0, -1), '--model', spec.model, argv.at(-1)];
+};
+
+/**
+ * What a job that may post (`posts`) is shown of the garden, laid under
+ * `inputs/` before it runs: the jobs on the board and the settled jobs whose
+ * ids carry its prefix, and what each settled one left in its outbox. A slot
+ * reaches neither the board nor the harvest, so this is all it knows of them.
+ */
+export const postingInputs = async ({ board, harvest, job }) => {
+  const { prefix } = job.posts;
+  const jobs = Object.entries((await board.read()).jobs)
+    .filter(([id]) => id.startsWith(prefix) && id !== job.id)
+    .map(([id, e]) => ({ id, where: e.where, role: e.job.role, title: e.job.title, tier: e.job.tier ?? '', attempts: e.job.attempts ?? 0, posted_at: e.job.posted_at ?? '', ...(e.job.hold ? { hold: e.job.hold.reason } : {}) }));
+  const settled = board.settled ? await board.settled(prefix) : [];
+  const laid = [{ file: 'inputs/board.yay', text: stringify({ jobs, settled }) }];
+  for (const r of harvest ? settled : []) {
+    for (const f of ['harvest.yay', ...harvest.list(`${r.id}/outbox`).map(x => `outbox/${x}`)]) {
+      if (harvest.isDir(`${r.id}/${f}`)) continue;
+      const text = harvest.readIf(`${r.id}/${f}`);
+      if (typeof text === 'string' && text.length <= 200000 && !text.includes('\0')) laid.push({ file: `inputs/harvest/${r.id}/${f}`, text });
+    }
+  }
+  return laid;
+};
+
+const POSTABLE = ['id', 'role', 'title', 'body', 'tier', 'projects', 'requires', 'after', 'fetch', 'priority', 'window_s'];
+
+/**
+ * The jobs a run asked to have posted (`outbox/post.yay`: {jobs: [...]}),
+ * held to its grant: ids under the prefix, tiers the grant names, no more
+ * than `max`, only the fields a poster may set, and the run's own arc. A
+ * posted job never carries a grant or a lent credential of its own. Returns
+ * {specs, refused: [why]}.
+ */
+export const postsFrom = (job, text) => {
+  const { prefix, tiers = [], max = 3 } = job.posts;
+  let asked;
+  try {
+    asked = parse(text, 'outbox/post.yay')?.jobs;
+  } catch (err) {
+    return { specs: [], refused: [`post.yay is not YAY (${err.message})`] };
+  }
+  if (!Array.isArray(asked)) return { specs: [], refused: ['post.yay has no list of jobs'] };
+  const specs = [];
+  const refused = [];
+  for (const a of asked) {
+    const id = String(a?.id ?? '');
+    if (specs.length >= max) refused.push(`${id}: more than the ${max} this job may post`);
+    else if (!id.startsWith(prefix) || id === job.id) refused.push(`${id}: not under ${prefix}`);
+    else if (a.tier && !tiers.includes(a.tier)) refused.push(`${id}: tier ${a.tier} is not in this job's grant`);
+    else if (a.window_s !== undefined && !(Number.isInteger(a.window_s) && a.window_s > 0 && a.window_s <= 14400)) refused.push(`${id}: bad window`);
+    else specs.push({ ...Object.fromEntries(POSTABLE.filter(k => a[k] !== undefined).map(k => [k, a[k]])), arc: job.arc, by: job.id });
+  }
+  return { specs, refused };
 };
 
 /**
@@ -91,6 +145,16 @@ export const makeDispatcher = ({ board, slots, budget, plots, journal, capabilit
         return null;
       }
     }
+    // The mirror is the steward's; a job cannot fetch. The branches a job names
+    // (`fetch`) are brought up to date first, so it starts from today's base.
+    for (const project of worker.mirrors ? job.projects ?? [] : []) {
+      for (const branch of job.fetch ?? []) {
+        const why = await Promise.resolve()
+          .then(() => worker.mirrors.fetch(project, branch))
+          .catch(err => err.message);
+        if (why) log(`${job.id}: could not fetch ${branch} of ${project} (${why}); it runs on the mirror as it stands`);
+      }
+    }
     const windowS = job.window_s ?? defaultWindow;
     const started = Date.parse(clock.now());
     // A lent login cannot be refreshed by the job: it must outlast the whole
@@ -110,7 +174,7 @@ export const makeDispatcher = ({ board, slots, budget, plots, journal, capabilit
       // The prompt and the hook's state are laid by prepare: once the home
       // is the slot account's, the steward cannot write into it.
       const prompt = `Read roles/COMMON.md, then roles/PLOT.md and roles/${job.role}/AGENT.md, then do the job in JOB.yay.\n\n${clockNote({ id: job.id, windowS, deadlineIso, planner: Boolean(job.planner) })}\n`;
-      run.home = await slots.prepare(slot, job, plot, undefined, [...(lent ? [lent] : []), ...borrowed], { files: [{ file: 'PROMPT.md', text: prompt }], dirs: ['.hook-state'] });
+      run.home = await slots.prepare(slot, job, plot, undefined, [...(lent ? [lent] : []), ...borrowed], { files: [{ file: 'PROMPT.md', text: prompt }, ...(job.posts ? await postingInputs({ board, harvest: worker.harvest, job }) : [])], dirs: ['.hook-state'] });
       const tree = files(run.home);
       // The worker's environment is built from nothing: its clock, where
       // things are, and no key (keys.js). The harness gets its credential
@@ -194,6 +258,19 @@ export const makeDispatcher = ({ board, slots, budget, plots, journal, capabilit
         log(`${job.id}: could not settle as ${kind} (${err.code ?? err.message}); requeued`);
         await board.release(job.id, { cost, generation }).catch(() => {});
       }
+    }
+    // What the run asked to have posted, if its record lets it post.
+    const asked = job.posts && kind === 'done' && !superseded && harvest.outbox.includes('post.yay') ? postsFrom(job, files(home).readIf('outbox/post.yay') ?? '') : { specs: [], refused: [] };
+    for (const spec of asked.specs) {
+      try {
+        if (await board.post(spec)) log(`${job.id}: posted ${spec.id}`);
+      } catch (err) {
+        asked.refused.push(`${spec.id}: ${err.code ?? ''} ${err.message}`);
+      }
+    }
+    if (asked.refused.length) {
+      log(`${job.id}: not posted: ${asked.refused.join('; ')}`);
+      if (journal) await journal.note('dispatch', `\`${job.id}\` asked for jobs that were not posted: ${asked.refused.join('; ')}.`);
     }
     let lessons = { landed: false, paths: [] };
     if (plots && harvest.genome_changed.length && !superseded) {

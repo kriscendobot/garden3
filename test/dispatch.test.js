@@ -33,6 +33,9 @@ case "$id" in
            echo "Planned two steps." > outbox/report.md ;;
   wait*)   while [ ! -f "$GARDEN_REPOSITORIES/go" ]; do sleep 0.1; done
            echo "Waited, $id." > outbox/report.md ;;
+  press-1) test -f inputs/board.yay && grep -q lane-a inputs/board.yay || exit 7
+           printf 'jobs:\n  - id: "lane-b"\n    role: "builder"\n    title: "Next"\n  - id: "stray"\n    role: "builder"\n    title: "No"\n' > outbox/post.yay
+           echo "Pressed." > outbox/report.md ;;
   sleepy)  echo partial > scratch/notes; sleep 30 ;;
   *)       exit 3 ;;
 esac
@@ -89,6 +92,17 @@ const setup = async (t, { count = 1 } = {}) => {
   const rec = (branch, id) => { const f = g.ls(branch).find(x => x.endsWith(`/${id}.yay`)); return f ? { file: f, ...parse(g.show(branch, f)) } : null; };
   return { g, h, board, budget, dispatcher, rec };
 };
+
+test('a job with a grant sees its lane on the board and has its next jobs posted', { skip }, async t => {
+  const { board, dispatcher } = await setup(t);
+  await board.post({ id: 'press-1', role: 'builder', title: 'Press', priority: 0, posts: { prefix: 'lane-' } });
+  await board.post({ id: 'lane-a', role: 'builder', title: 'A', hold: 'waits' });
+  const r = await dispatcher.once();
+  assert.deepEqual([r.id, r.outcome], ['press-1', 'done']);
+  const { jobs } = await board.read();
+  assert.deepEqual(Object.keys(jobs).sort(), ['lane-a', 'lane-b'], 'what is under its prefix is posted; the stray is not');
+  assert.deepEqual([jobs['lane-b'].job.posted_by, jobs['lane-b'].job.posts], ['press-1', undefined]);
+});
 
 test('jobs run side by side: starting one does not wait on another', { skip }, async t => {
   const { g, board, dispatcher, rec } = await setup(t, { count: 2 });

@@ -54,6 +54,12 @@ export const makeMirrors = ({ run, repositories, remote = repo => `git@github.co
       const r = git(project, ['update-ref', ref, sha]);
       if (r.status !== 0) throw new Error(`could not keep ${sha} as ${ref}: ${r.stderr.trim()}`);
     },
+    /** Bring one branch of the mirror up to date with the project's own. Null, or why not. */
+    fetch: (project, branch) => {
+      if (!isBranch(branch)) refuse('invalid', `bad branch ${branch}`);
+      const r = git(project, ['fetch', '--quiet', remote(project), `+refs/heads/${branch}:refs/heads/${branch}`], { timeoutMs: 600000 });
+      return r.status === 0 ? null : r.stderr.trim() || `git fetch answered ${r.status}`;
+    },
     /** Push `ref` to `branch` of `to`, only if it is still at `lease`. Null, or why not. */
     push: (project, { ref, to, branch, lease }) => {
       if (!isRepo(to) || !isBranch(branch)) refuse('invalid', `bad push target ${to} ${branch}`);
