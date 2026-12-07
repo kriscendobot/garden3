@@ -15,21 +15,22 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
 
-## Rust in a slot without a C toolchain
+## Building Iron Horse in a slot
 
-The cap toolchain has only the musl standard library and no `rustdoc`. In
-`scratch/`:
+The slot's Rust has only the musl standard library and no C toolchain, and
+`/tmp` is noexec. What worked (2026-12-07, Rust 1.91.1):
 
-- Fetch `rust-std-<version>-x86_64-unknown-linux-gnu` and make a sysroot whose
-  `lib/rustlib/x86_64-unknown-linux-gnu/` links its `lib` beside the cap
-  toolchain's `bin` and `gcc-ld`, with the cap `librustc_driver`/`libLLVM` in
-  `lib/`. Pass it with `RUSTFLAGS=--sysroot=<dir>`.
-- Fetch zig; a wrapper running `zig cc -target x86_64-linux-gnu.2.28` (dropping
-  `--target=` arguments) serves as linker, `CC` and `CXX`.
-- Set `TMPDIR`, `CARGO_HOME` and `CARGO_TARGET_DIR` under `scratch/`, and
-  `RUSTDOC` to the `rustdoc` in the same version's `rustc` component, or
-  doc-tests stop `cargo test`.
-- CI's pinned clippy and rustfmt install from their dist tarballs with
-  `install.sh --prefix=<scratch dir>`.
-- If `garden project add` fails on "dubious ownership", add the repository to
-  `safe.directory` in your home's git config.
+- Download `rust-std-<ver>-x86_64-unknown-linux-gnu.tar.xz` and zig into
+  `scratch/`, check both hashes, and build a scratch sysroot: copy the
+  toolchain's `bin/` and its `lib/*.so*` (rustc finds its sysroot from the
+  real path of `librustc_driver`, so symlinks do not work), symlink the rest
+  of `lib/rustlib`, and add the gnu `lib/rustlib/x86_64-unknown-linux-gnu/lib`.
+- Linker, `CC` and `CXX`: a wrapper running `zig cc -target
+  x86_64-linux-gnu.2.28` (and `zig c++`) that drops `--target=*`; set
+  `TMPDIR` and `ZIG_GLOBAL_CACHE_DIR` under `scratch/`.
+- `full-run.sh` wants `c/moddable` as a clean git checkout at the gitlink:
+  `git init`, sparse-checkout `/xs/`, `fetch --depth 1 --filter=blob:none`
+  the pinned commit, and move it into `c/moddable`. Commits need a local
+  `user.name`/`user.email` in the checkout, and `garden project add` needs
+  `safe.directory` in `~/.gitconfig`.
+- There is no Python: port what a `benches/*.py` gate compares, and say so.
