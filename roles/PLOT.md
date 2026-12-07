@@ -14,20 +14,5 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Building Iron Horse (endojs/endo-but-for-bots, `rust/engine`) in a slot,
-  which has no C toolchain and only the musl Rust standard library: copy
-  `/opt/garden/cap/rust/1.91.1/toolchain` into `scratch/`, untar the
-  `rust-std-1.91.1-x86_64-unknown-linux-gnu` dist tarball and copy its
-  `lib/rustlib/x86_64-unknown-linux-gnu` into that copy; unpack zig 0.14 and
-  wrap `zig cc -target x86_64-linux-gnu` as `CC`, `CXX`, `AR` and the gnu
-  target's linker, dropping cc-rs's `--target=` flag in the wrapper; set
-  `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu` and put `TMPDIR`,
-  `CARGO_HOME` and the zig caches in `scratch/`. The XS oracle needs
-  `c/moddable` as a git checkout at the recorded gitlink (`git init` in the
-  empty submodule path, then `fetch --depth 1` the pinned commit): the sweep
-  script checks the gitlink, so a tarball copy is refused. If
-  `garden project add` fails with "dubious ownership", write a `[safe]
-  directory = <bare repository>` entry to `~/.gitconfig` directly; `git
-  config --global` fails because the slot's `.git` is a tombstone. The whole
-  release build takes about a minute and a 16-job whole-tree sweep about
-  four minutes on 32 cores.
+- Iron Horse build in a slot: Rust 1.91.1 from `/opt/garden/cap/rust` with the gnu rust-std laid in, zig 0.13 wrappers for cc, c++ and ar that drop `--target=`, `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu`, and TMPDIR, CARGO_HOME and the zig cache in `scratch/`. Run `git init` in a fresh scratch directory before any `git fetch`, because the home `.git` is a tombstone. There is no `ps`; to wait on a PID, poll `/proc/<pid>`.
+- Before trusting a table that copies C source, check its `#if` blocks against the flags the build actually sets (`xs-oracle/build.rs` and the `xsCommon.h` defaults).
