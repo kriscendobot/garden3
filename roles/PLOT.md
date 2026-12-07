@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-05"
+updated: "2026-11-17"
 ---
 
 # Plot brief
@@ -14,6 +14,7 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- A slot may have no cargo registry cache: `cargo test --offline` in
-  endo-but-for-bots' `rust/engine` then fails to resolve crates. Check it
-  first and say so; `cargo fmt --check` still runs without crates.
+- `garden project add` fails on git's "dubious ownership" until the mirror is
+  in `safe.directory`: run `GIT_DIR=/nonexistent git config --file
+  "$HOME/.gitconfig" --add safe.directory <mirror>` from `scratch/`, since in
+  the home root git trips on the `.git` tombstone.
