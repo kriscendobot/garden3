@@ -14,10 +14,11 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Building `rust/engine` in a slot: if `garden project add` fails with
-  "dubious ownership", put `[safe] directory = *` in `~/.gitconfig`. Put the
-  gnu `rust-std` for the slot's rustc in scratch as `RUSTFLAGS=--sysroot=...`,
-  use a `zig cc -target x86_64-linux-gnu.2.28` wrapper as `CC` and as the
-  linker, and set `TMPDIR` to scratch. Fetch the Moddable pin with
-  `git init --separate-git-dir=scratch/moddable.git c/moddable` so
-  `full-run.sh` sees a clean submodule. There is no `rustdoc` or Python.
+- Building `endo-but-for-bots`'s `rust/engine` in a slot (musl-only Rust, no
+  C toolchain, /tmp noexec): copy the 1.91.1 toolchain into `scratch/` and
+  add the downloaded `rust-std` gnu library to it; use `zig cc`, `c++` and `ar`
+  with `-target x86_64-linux-gnu` through wrappers that drop cc-rs's
+  `--target=`, as `CC`, `CXX`, `AR` and the gnu linker, with
+  `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu`. Keep `TMPDIR` and `CARGO_HOME`
+  in `scratch/`. `full-run.sh` wants `c/moddable` as a git checkout at the
+  gitlink: a shallow, blobless, sparse fetch of `xs/` will do.
