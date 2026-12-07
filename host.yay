@@ -14,6 +14,6 @@ gpu: false
 host: "endolin-garden-ece02cb4"
 memory_gb: 125.1
 os: "linux"
-shed: "e4569ff75bea37da53ec45ee8d77029eeb68395b"
+shed: "3c4a79de6444d68771b619f3712fce00dc199b15"
 slots: 8
-updated_at: "2026-12-05T02:42:24Z"
+updated_at: "2026-12-07T07:33:10Z"
