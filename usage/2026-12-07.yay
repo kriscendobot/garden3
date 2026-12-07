@@ -139,3 +139,13 @@ rows:
     role: "designer"
     source: "none"
     ts: "2026-12-07T13:45:58Z"
+  - arc: "maintainer"
+    elapsed_s: 3104
+    host: "endolin-garden-ece02cb4"
+    id: "ih-sec-d2"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "designer"
+    source: "none"
+    ts: "2026-12-07T13:59:55Z"
