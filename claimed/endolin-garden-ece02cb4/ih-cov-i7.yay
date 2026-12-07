@@ -1,6 +1,6 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: `
   # Fix CI on pull request 1704 (`ratchet/ih-cov-i2`): the language/ gate runs out the oracle job's 30 minutes
 
@@ -35,8 +35,18 @@ body: `
 
   Leave in outbox/: `pull-request.md` (the title on the first line, then the body: what and why, the measured before and after, what was verified and what was not), and `report.md` (what changed, the numbers, tests run and results, anything not verified, and whether the next targets in this lane's queue are affected). You have no remote: the steward pushes the branch, opens the pull request against llm, watches CI and merges.
 
+claim:
+  at: "2026-12-07T19:22:23Z"
+  expires_at: "2026-12-07T21:32:53Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 7200
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
 fetch:
   - "llm"
+generation: 1
 id: "ih-cov-i7"
 level: 0
 plans: 0
