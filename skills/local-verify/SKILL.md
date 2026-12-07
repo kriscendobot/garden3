@@ -5,7 +5,7 @@ adopted_from:
   source: "garden"
 author: "steward"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-07"
 ---
 
 # Local verify
@@ -74,6 +74,40 @@ repository's own configuration applies. An inherited `rerere.enabled=true`
 made a conflict-rebase test pass on CI and fail locally; `diff.algorithm`,
 `merge.conflictStyle`, `rebase.autostash`, `core.autocrlf` and
 `url.<base>.insteadOf` do the same kind of damage.
+
+## Building the Rust engine (`rust/engine`) in a slot
+
+The slot ships rustc 1.91.1 with only the **musl** std and **no linker**, so a
+plain `cargo build` fails with `can't find crate for std` or `linker cc not
+found`. To build and test the engine here (verified 2026-12-07, ih-sec-d3):
+
+1. Fetch into `scratch/` (network egress works; `gh`/git credentials do not):
+   the gnu std component matching the toolchain
+   (`static.rust-lang.org/dist/rust-std-<ver>-x86_64-unknown-linux-gnu.tar.xz`)
+   and zig (`ziglang.org`, 0.13.0 worked).
+2. Build a **shadow sysroot**: symlink the real sysroot's `lib` and
+   `lib/rustlib/*` entries into a scratch dir, but make
+   `lib/rustlib/x86_64-unknown-linux-gnu` a real directory whose `lib/` holds
+   the downloaded gnu `.rlib`s (the real sysroot is read-only). Point a
+   `zig cc` wrapper script at zig.
+3. `export RUSTFLAGS="--sysroot <shadow> -C linker=<zig-cc-wrapper>"`,
+   `CC=<zig-cc>`, `AR="zig ar"`, and `TMPDIR`/`CARGO_HOME`/`CARGO_TARGET_DIR`
+   under `scratch/` (`/tmp` is noexec). **Do not set `--target`** — the host
+   triple is already `x86_64-unknown-linux-gnu`, and an explicit `--target`
+   makes cargo treat the build as cross, so `RUSTFLAGS` stops reaching host
+   build scripts and proc-macros and they fail to find std. `git config` trips
+   on the slot's `.git` tombstone: write `safe.directory` for the bare repo
+   from a subdirectory, or append to `~/.gitconfig` directly.
+4. `cargo fetch` once (online), then `cargo test --release --offline`.
+
+`ironhorse-vm`, `ironhorse-compile`, `ironhorse-snapshot`, and `ironhorse-meter`
+build with no C toolchain. The **XS oracle** (`xs-oracle`, pulled in by
+`ironhorse-262` and the full `ironhorse-fuzz` crate) needs the Moddable C
+submodule (pin per `xs-oracle/build.rs`) compiled with `cc`; without the pinned
+sources it does not build, so oracle-free targets must be driven directly
+against `ironhorse-vm`/`ironhorse-compile`. Measure metering with
+`Interp::new(); vm.link_intrinsics(&parse_symbols(&symbols)); vm.run(&code);`
+then `vm.meter_index()` (computrons), `vm.slots().live_count()`, and wall time.
 
 ## The checks, in order
 
