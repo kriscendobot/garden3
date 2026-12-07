@@ -14,11 +14,12 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Rust without a C toolchain (only musl std in the slot): unpack
-  `rust-std-<ver>-x86_64-unknown-linux-gnu` into a scratch sysroot (symlink the
-  toolchain's `lib/rustlib/*` beside it) and pass `RUSTFLAGS=--sysroot <it>`;
-  use `zig cc -target x86_64-linux-gnu.2.28` as linker, `CC` and `AR` (`zig ar`)
-  through a wrapper that drops `--target=`; keep `TMPDIR`, `CARGO_HOME` and
-  `CARGO_TARGET_DIR` in scratch. There is no `rustdoc`, so doctests cannot run.
-- A project repository may need `safe.directory` in the slot's `~/.gitconfig`
-  before `garden project add` can clone it.
+
+## Lessons
+
+- Iron Horse (`endojs/endo-but-for-bots`, `rust/engine`) builds here with the 1.91.1 toolchain
+  from `/opt/garden/cap/rust` copied into scratch plus the `rust-std` gnu tarball, zig 0.13 as
+  cc, c++, ar and linker through wrappers that drop `--target=`, `CARGO_BUILD_TARGET` set to gnu,
+  and `c/moddable` as a sparse `xs/` fetch at the gitlink. Give the oracle and the whole-tree sweep
+  their own `CARGO_TARGET_DIR` so they run alongside the engine lanes; the whole tree takes
+  about 6 minutes at `--jobs 24`.
