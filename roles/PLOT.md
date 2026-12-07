@@ -14,24 +14,20 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-
-## Building a Rust project in a slot (endo-but-for-bots `rust/engine`)
-
-- `garden project add` fails with git's "dubious ownership" until `~/.gitconfig`
-  (your home) has `[safe] directory = <the path in the error>`. Write the file
-  directly: `git config --global` fails in your home because `.git` there is a
-  tombstone.
-- The slot's rustc has only the musl std. Copy `$(rustc --print sysroot)` to
-  `scratch/tc`, add `lib/rustlib/x86_64-unknown-linux-gnu/lib` from
-  `static.rust-lang.org/dist/rust-std-<version>-x86_64-unknown-linux-gnu.tar.xz`,
-  and put `scratch/tc/bin` first on `PATH`.
-- Use zig (ziglang.org tarball) as `CC` and as
-  `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER`, through a wrapper that runs
-  `zig cc -target x86_64-linux-gnu.2.28` and drops `--target=*`. Set `TMPDIR`
-  and `CARGO_TARGET_DIR` under `scratch/` (`/tmp` is noexec).
-- The XS oracle and `full-run.sh` need `c/moddable` as a real git checkout at
-  the gitlink: `git init` there, then `git fetch --depth 1 origin <sha>` and
-  check it out. A test262 checkout at `TEST262_REVISION` works the same way.
-- For CI's 1.88.0 clippy and rustfmt, install the rustc, cargo, rust-std,
-  clippy and rustfmt dist tarballs with `install.sh --prefix=scratch/tc188`.
-- There is no Python: run the cargo tests that `benches/*.py` wrap directly.
+- Building Iron Horse (endojs/endo-but-for-bots, `rust/engine`) in a slot,
+  which has no C toolchain and only the musl Rust standard library: copy
+  `/opt/garden/cap/rust/1.91.1/toolchain` into `scratch/`, untar the
+  `rust-std-1.91.1-x86_64-unknown-linux-gnu` dist tarball and copy its
+  `lib/rustlib/x86_64-unknown-linux-gnu` into that copy; unpack zig 0.14 and
+  wrap `zig cc -target x86_64-linux-gnu` as `CC`, `CXX`, `AR` and the gnu
+  target's linker, dropping cc-rs's `--target=` flag in the wrapper; set
+  `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu` and put `TMPDIR`,
+  `CARGO_HOME` and the zig caches in `scratch/`. The XS oracle needs
+  `c/moddable` as a git checkout at the recorded gitlink (`git init` in the
+  empty submodule path, then `fetch --depth 1` the pinned commit): the sweep
+  script checks the gitlink, so a tarball copy is refused. If
+  `garden project add` fails with "dubious ownership", write a `[safe]
+  directory = <bare repository>` entry to `~/.gitconfig` directly; `git
+  config --global` fails because the slot's `.git` is a tombstone. The whole
+  release build takes about a minute and a 16-job whole-tree sweep about
+  four minutes on 32 cores.
