@@ -14,8 +14,8 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Rust in a slot with only the musl std: copy the toolchain into `scratch/`, install
-  the gnu `rust-std` tarball from static.rust-lang.org into it, and use zig's
-  `zig cc -target x86_64-linux-gnu.2.28` as `CC` and as the cargo linker, with
-  `TMPDIR` in `scratch/`. Shallow-fetch pinned third-party sources (Moddable,
-  test262) at their SHAs when a script checks their git identity.
+- No Python in the slot: python-build-standalone's `x86_64-unknown-linux-gnu-install_only`
+  build untarred in `scratch/` runs (the musl build does not); run it with `-I`.
+- If `garden project add` fails with git's "dubious ownership", run from `/`:
+  `git config --global --add safe.directory <the repository path it names>`
+  (the home's `.git` is a tombstone, so git refuses to run there).
