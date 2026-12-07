@@ -14,20 +14,11 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-
-## Building Iron Horse in a slot (learned 2026-12-07, ih-perf-d2)
-
-The slot has rustc 1.91 with only the musl standard library and no C toolchain. To build
-`rust/engine` for the gnu target: download `rust-std-<version>-x86_64-unknown-linux-gnu.tar.xz`
-from static.rust-lang.org and assemble a sysroot under `scratch/` that symlinks the real
-toolchain's `bin`, `lib/*.so` and `lib/rustlib/*` and adds the downloaded
-`lib/rustlib/x86_64-unknown-linux-gnu/lib`; wrap `rustc` in a script that passes
-`--sysroot` to it and set `RUSTC` to the wrapper. Link with zig (`ziglang.org/download/index.json`
-names the current tarball; the file is `zig-x86_64-linux-<version>.tar.xz`, not the older
-`zig-linux-x86_64` order) through a `zig cc -target x86_64-linux-gnu` wrapper that turns
-`-lgcc_s` into `-lunwind`, set as `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER` and `CC`.
-Put `TMPDIR` and the zig caches under `scratch/` (`/tmp` is noexec). A release build of the
-five bench targets takes about four minutes on 32 cores. `garden project add` fails with
-"dubious ownership" until `~/.gitconfig` holds `[safe] directory = *`; write the file by hand,
-since `git config` refuses to run under the slot's tombstone `.git`. There is no Python:
-`benches/run.py` must be replayed by hand (`outbox/scripts/measure.mjs` of that job does it).
+- Building `endo-but-for-bots`'s Rust engine in a slot (musl-only std, no C toolchain): copy
+  `/opt/garden/cap/rust/1.91.1/toolchain` into scratch and add the rust-std 1.91.1
+  `x86_64-unknown-linux-gnu` dist tarball's `lib/`. Use zig 0.14.1 as linker, `CC` and `AR`
+  through wrappers; the `cc` wrapper drops `--target=*` and passes `-target x86_64-linux-gnu`
+  (no glibc suffix). Keep `TMPDIR` and `CARGO_HOME` in scratch. Install CI's 1.88.0 clippy
+  and rustfmt from dist tarballs with `install.sh --prefix`. For the XS oracle, copy `xs/`
+  from the pinned Moddable commit's GitHub tarball into `c/moddable` (a symlink breaks
+  `git status`), and empty it again before you finish. The slot has no Python.
