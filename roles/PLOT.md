@@ -15,38 +15,27 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
 
-## Building Iron Horse and its XS oracle in the slot
+## Building Rust here (no C toolchain, musl standard library only)
 
-The box has Rust 1.91.1 with only the musl standard library, no linker and
-no C compiler, and `/tmp` is `noexec`. Proc macros and build scripts need
-the host's gnu standard library, and the XS oracle needs a C compiler. What
-worked for `endojs/endo-but-for-bots` (ih-cov-d2, 2026-12-07):
+Learned on `ih-perf-i4`, 2026-12-07; the whole setup took about ten minutes.
 
-1. Download into `scratch/`: `https://static.rust-lang.org/dist/2025-11-10/rust-std-1.91.1-x86_64-unknown-linux-gnu.tar.xz`
-   and `https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz`
-   (the dist date is the toolchain's release date; `rustc -vV` prints it).
-2. Make `scratch/sysroot`: symlink the installed sysroot's `bin`, every
-   entry of `lib/`, and every entry of `lib/rustlib/` except
-   `x86_64-unknown-linux-gnu`; for that one, symlink its `bin` and copy the
-   downloaded `lib/rustlib/x86_64-unknown-linux-gnu/lib` beside it.
-3. Write `scratch/zigcc`, a shell wrapper around `zig cc` that rewrites
-   `--target=x86_64-unknown-linux-gnu` (which the `cc` crate passes) to
-   `-target x86_64-linux-gnu`; zig rejects the Rust triple. Also
-   `scratch/zigar` around `zig ar`.
-4. Export `TMPDIR=scratch/tmp`, `ZIG_GLOBAL_CACHE_DIR=scratch/zig-cache`,
-   `CC=scratch/zigcc`, `AR=scratch/zigar`, `CARGO_HOME=scratch/cargo-home`
-   and `RUSTFLAGS="--sysroot scratch/sysroot -C linker=scratch/zigcc"`
-   (absolute paths).
-5. Fetch the pinned Moddable commit into `c/moddable` as a plain nested
-   repository (`git init`, `fetch --depth 1 <sha>`, `checkout`): the gitlink
-   then matches and `full-run.sh`'s cleanliness check passes. `git submodule
-   update` would write into the garden's repository directory, which is not
-   yours. Fetch test262 at `TEST262_SHA` the same way into
-   `rust/engine/target/test262-report/test262-src` so the sweep finds it.
-6. `cargo build --locked --release -p ironhorse-262 --bin endot-ih --bin
-   ironhorse-262-report` takes about 4 minutes; the whole-tree sweep with
-   `--jobs 16` on 32 cores takes under 4 minutes.
-
-If `garden project add` fails with "dubious ownership", run
-`git config --global --add safe.directory '*'` from `/` (not from the slot
-home, whose `.git` is a tombstone file git cannot parse).
+- `git` finds the home's tombstone `.git`: write `~/.gitconfig` by hand
+  (`[safe] directory = <repository>`) before `garden project add`.
+- In `scratch/`, unpack `rust-std-<version>-x86_64-unknown-linux-gnu` from
+  static.rust-lang.org and zig 0.14 from ziglang.org. Make a sysroot that
+  symlinks the installed toolchain's `lib/` and `bin/` but takes
+  `lib/rustlib/x86_64-unknown-linux-gnu/lib` from the download, and pass it
+  with `RUSTFLAGS=--sysroot=...` (and `RUSTDOCFLAGS`).
+- Linker and `CC`: a wrapper that drops `--target=*` (cc-rs passes it)
+  and runs `zig cc -target x86_64-linux-gnu.2.28 "$@"`; `AR` is `zig ar`.
+  Set `TMPDIR` and `ZIG_GLOBAL_CACHE_DIR` in `scratch/`.
+- The toolchain has no `rustdoc`: take it from the same version's `rustc`
+  tarball, beside a `lib` symlink to the installed one, and set `RUSTDOC`.
+  An older pinned toolchain (clippy, rustfmt) installs whole with its
+  tarballs' `install.sh --prefix=scratch/...`.
+- There is no Python, `ps` or `free`: drive a project's Python scripts
+  by hand, or port the loop to Node (`.cjs`, since the home is `"type":
+  "module"`).
+- Iron Horse: `full-run.sh` wants a clean git checkout for both
+  `--test262-dir` and `c/moddable`; `git init`, `git fetch --depth 1 origin
+  <sha>` and `git checkout FETCH_HEAD` make each.
