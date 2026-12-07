@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-03"
+updated: "2026-12-07"
 ---
 
 # Plot brief
@@ -14,9 +14,6 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Rust engine jobs here (2026-12): if `garden project add` fails on "dubious
-  ownership", rerun it with `GIT_CONFIG_GLOBAL` naming a scratch file that sets
-  `safe.directory = *`. The `rust` capability has only musl `rust-std`, no
-  `rustdoc` and no C compiler, and `/tmp` is `noexec`. Use a scratch
-  `--sysroot` with the gnu `rust-std`, `zig cc` as `cc`, and `TMPDIR` in
-  scratch, and say so in the report.
+- If `garden project add` fails with git's "dubious ownership" on the
+  garden's mirror, run `git config --global --add safe.directory <mirror path>`
+  from outside any checkout (your home is not a repository), then add again.
