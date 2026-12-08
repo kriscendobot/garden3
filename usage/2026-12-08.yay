@@ -729,3 +729,13 @@ rows:
     role: "planner"
     source: "none"
     ts: "2026-12-08T23:55:07Z"
+  - arc: "maintainer"
+    elapsed_s: 944
+    host: "endolin-garden-ece02cb4"
+    id: "ih-cov-i23"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-08T23:57:39Z"
