@@ -1,6 +1,6 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: `
   `impl` ran out of time and handed off. Plan the steps that remain, all the way to
   completion, and dispatch them as your children. Do not do the work yourself.
@@ -24,10 +24,20 @@ body: `
   What it says remains: All of the job as posted, unchanged: (1) cache one GC-visible input string per %Segments% instance (a SegmentsData field or a side table in interp/state.rs, with #[gc_chunk]/#[gc_slots] policies and the gc_visitation_registry row updated); (2) keep the cache out of the snapshot and rebuild it lazily after restore, so that no generated file moves; (3) in make_segment_data_object keep self.meter.tick_string(units.len()) for non-empty input on every call and reuse the cached slot for `input`; (4) prove it with the intl/segmenter tests, gc_visitation_registry, golden_computrons and the snapshot Intl round trips, and probe the meter at N in {800, 1600, 3200}. First, the garden must fix the ownership of the bare repository, or the clone in `garden project add` must pass `-c safe.directory=<repo>`, so a slot can check the project out. Also: this step was posted with role planner (it inherited the role from its planner because the plan gave no `role`; src/board.js planUnchecked uses `s.role ?? job.role`), so its re-post should name an implementing role such as builder or fixer.
   Its work is on the branch job/impl/1 of each project it checked out.
 
+claim:
+  at: "2026-12-08T23:57:28Z"
+  expires_at: "2026-12-09T00:47:58Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
 cost_under:
   elapsed_s: 54
   engagements: 1
   tokens: 0
+envelope: "maintainer"
+generation: 1
 id: "impl-plan"
 level: 1
 planner: true
