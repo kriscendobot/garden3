@@ -1,0 +1,49 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: `
+  `impl` ran out of time and handed off. Plan the steps that remain, all the way to
+  completion, and dispatch them as your children. Do not do the work yourself.
+
+  What was asked:
+
+  Project: endojs/endo-but-for-bots, base llm at 7c636a85fa. The original request is target 02 of the Iron Horse security ratchet (ih-sec-i16): Intl.Segmenter's make_segment_data_object (rust/engine/ironhorse-vm/src/interp/natives/intl.rs, about line 334) clones the whole input and allocates a fresh full-input string for every segment's `input` field, so iteration is quadratic in host time and memory. Two other lanes change the same engine: keep to the files named here and list every file you touch in your report. Leave buffer.rs alone (pull request 1746). The slot has no C toolchain and only the musl Rust standard library: build with a downloaded gnu standard library and zig as the linker in scratch/, with TMPDIR in scratch/ because /tmp is noexec. No recipe for this is checked in to roles/PLOT.md in this home; if you work one out, add it there in a few lines. If `garden project add` fails with git's "dubious ownership" error on the bare repository, report it as a garden fault; do not edit global git config to work around it unless your brief allows.
+
+  Starts from: llm at 7c636a85fa. The prior job's branch job/ih-sec-i16/1 has no commits (verified: it equals llm), so start a new branch from llm with `garden project add endojs/endo-but-for-bots llm`.
+
+  What the prior job proved (measured, not yet committed): word segmentation of 'ab '.repeat(N) is quadratic in wall time (N=1600: 18.97 ms, N=3200: 55.53 ms). The full-input clone IS charged: new_string_units (interp/strings.rs:113) calls meter.tick_string(units.len()) for non-empty units, and with a reused slot computrons at N=3200 fell from 216386 to 215446 (raw meter 14181083480 to 14119489880). So simply reusing the slot moves the meter, which a ratchet must not do.
+
+  Do:
+  1. Hold one input string per %Segments% instance where the GC sees it. Strings are chunk-backed (Payload::String(chunk offset)), so the cache needs a chunk-tracing policy, not just a slot edge. Either a field on SegmentsData (interp/intl_data.rs:118) or a new side table keyed by the segments instance in interp/state.rs next to `segments` (about line 1077), with #[gc_chunk]/#[gc_slots] policies chosen so a full GC and a pruning GC both keep the chunk alive while the segments instance lives and drop it after. wrapper_data (state.rs about line 1690, HashMap<SlotIndex, Slot>) is the model of a slot-valued map. Add a visitor kind in interp/gc_tables.rs if the macros need one, and update the `segments` row of tests/gc_visitation_registry.rs (today ValueSlotFree) or add a row for the new table, with the requirement that honestly describes it.
+  2. Snapshot policy. `segments` is persisted in the Intl section (ironhorse-snapshot image.rs about line 4433, machine.rs about line 2060, stored_slots.rs about line 236). Prefer the policy that moves no generated file: keep the cache out of the snapshot and rebuild it lazily on first use after restore; confirm the abandoned chunk is collected and the snapshot bytes are unchanged. If instead you serialize it, the seed corpus and snapshot goldens move, and each must be regenerated with its own tool with the reason given. Check whether side_storage::segments_charge (side_ledger.rs lines 28-111) should count the cache; changing it moves the meter, so only do so if it is required and say why.
+  3. In make_segment_data_object, keep the charge exactly: for non-empty input call self.meter.tick_string(units.len() as u64) on every call (the empty input charges nothing today, keep that), then hand the cached slot to define_descriptor_field for `input`. Keep `segment` per-segment and the own-property order segment, index, input[, isWordLike].
+  4. Prove it locally: cargo test -p ironhorse-vm for the intl and segmenter tests, gc_visitation_registry, and golden_computrons (run, do not edit), plus the snapshot crate's Intl round-trip tests. Measure with a quick probe that at N=3200 the raw meter is still 14181083480 and computrons 216386 (or whatever the head gives before your change: compare before and after on the same build).
+
+  Commit on your branch. Report: the design you chose and why, the before and after meter at N in {800, 1600, 3200}, wall times, every file touched, and the probe source so later steps can reuse it.
+  What it says is done: Nothing on the project. No branch job/impl/1 exists, because no checkout could be made. The prior job's measurements (quadratic word segmentation, the full-input clone charged through new_string_units) are still unconfirmed on a branch.
+  What it says remains: All of the job as posted, unchanged: (1) cache one GC-visible input string per %Segments% instance (a SegmentsData field or a side table in interp/state.rs, with #[gc_chunk]/#[gc_slots] policies and the gc_visitation_registry row updated); (2) keep the cache out of the snapshot and rebuild it lazily after restore, so that no generated file moves; (3) in make_segment_data_object keep self.meter.tick_string(units.len()) for non-empty input on every call and reuse the cached slot for `input`; (4) prove it with the intl/segmenter tests, gc_visitation_registry, golden_computrons and the snapshot Intl round trips, and probe the meter at N in {800, 1600, 3200}. First, the garden must fix the ownership of the bare repository, or the clone in `garden project add` must pass `-c safe.directory=<repo>`, so a slot can check the project out. Also: this step was posted with role planner (it inherited the role from its planner because the plan gave no `role`; src/board.js planUnchecked uses `s.role ?? job.role`), so its re-post should name an implementing role such as builder or fixer.
+  Its work is on the branch job/impl/1 of each project it checked out.
+
+cost_under:
+  elapsed_s: 54
+  engagements: 1
+  tokens: 0
+id: "impl-plan"
+level: 1
+planner: true
+plans: 0
+posted_at: "2026-12-08T23:55:17Z"
+posted_by: "impl"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+replaces: "impl"
+requires: []
+role: "planner"
+step_of: "ih-sec-i16-plan"
+step_of_plan: 1
+title: "Plan the rest of: Segmenter: cache one GC-visible input string per %Segments% and keep the charge unchanged"
+under:
+  impl:
+    level: 0
+    step: true

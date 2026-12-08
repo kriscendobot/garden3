@@ -2,7 +2,7 @@ after:
   - "gate-engine"
   - "gate-oracle"
   - "gate-snapshot"
-  - "impl"
+  - "impl-plan"
   - "pin"
   - "writeup"
 arc: "maintainer"
@@ -22,7 +22,7 @@ hold:
   at: "2026-12-08T23:53:02Z"
   reason: "plan"
 id: "ih-sec-i16-plan"
-level: 1
+level: 2
 plan_log:
   - at: "2026-12-08T23:53:02Z"
     elapsed_s: 126
@@ -50,7 +50,7 @@ steps:
   - "gate-engine"
   - "gate-oracle"
   - "gate-snapshot"
-  - "impl"
+  - "impl-plan"
   - "pin"
   - "writeup"
 title: "Plan the rest of: Iron Horse security ratchet: improvement 16 (Intl.Segmenter segments without copying the whole input)"
