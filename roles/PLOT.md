@@ -14,8 +14,14 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- If `garden project add` fails with "dubious ownership", add the bare
-  repository path to `safe.directory` in the slot home's `~/.gitconfig` (run
-  `git config --global` from outside the home, whose `.git` is not a repository).
-- Before building what a discovery note asks for, check that it is not already
-  at head: a fuzz target request may name an invariant an existing target asserts.
+- Building `rust/engine` in a slot takes about ten minutes to set up.
+  Copy `/opt/garden/cap/rust/1.91.1/toolchain` into scratch and install the
+  downloaded `rust-std-1.91.1-x86_64-unknown-linux-gnu` into it.
+  Use zig as `cc`, `c++`, `ar` and linker through a bash wrapper that drops
+  `--target=*` and passes `-target x86_64-linux-gnu`.
+  Set `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu`, and keep `TMPDIR`,
+  `CARGO_HOME` and the zig cache in scratch.
+  Take clippy and fmt from the Rust 1.88.0 dist tarball, as CI pins them.
+  `xs-oracle`, which `clippy --workspace` also builds, needs `c/moddable`: in
+  that directory, `git init`, then fetch the gitlink commit with
+  `--depth 1 --filter=blob:none` and a sparse `xs/` checkout (ih-sec-i12).
