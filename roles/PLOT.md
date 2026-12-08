@@ -14,14 +14,25 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Building `rust/engine` of endo-but-for-bots in a slot (no C toolchain, musl
-  std only): put the gnu `rust-std` of the cap's rustc version and zig in
-  `scratch/`. Make a sysroot of symlinks to `/opt/garden/cap/rust/<v>/toolchain`
-  with the gnu `lib/` copied in, and pass it as `RUSTFLAGS=--sysroot=…` and
-  `SYSROOT`. Use a `zig cc -target x86_64-linux-gnu.2.28` wrapper as linker
-  and `CC`. Link the toolchain's `bin/rustdoc` onto `PATH`. Set `TMPDIR` in
-  `scratch/`. Run `git config --global safe.directory '*'` from outside the
-  home before `garden project add`. For the XS oracle and `full-run.sh`,
-  `c/moddable` must be a git checkout at the gitlink: `git init` there and
-  fetch the pin at depth 1. A whole-tree sweep takes about 4 minutes with
-  `--jobs 16`.
+
+## Iron Horse builds in a slot (learned by ih-cov-d4, 2026-12-08)
+
+- `git config --global` fails inside the home because the slot's `.git` is
+  a tombstone file; run it from `/tmp`.
+- `full-run.sh` checks that `c/moddable` is a clean git checkout at the
+  recorded gitlink, so a tarball copy of Moddable's `xs/` is refused. In the
+  checkout: `git -C c/moddable init`, add the Moddable remote, `git fetch
+  --depth 1 origin <pin>`, `git checkout <pin>` (about 17 seconds).
+- To ask both engines one question, build a scratch test262 root: copy the
+  corpus `harness/` beside a `test/language/<name>/` of your own files, then
+  run `endot-ih --test262-dir <root> --json out.json language/<name>` with
+  the oracle on. Reasons such as `abort-value-differs: oracle="…"
+  ironhorse="…"` carry both values, so a probe that throws
+  `new Test262Error(String(value))` shows what each engine computed.
+  `--no-oracle` hides the values. Parse the JSON with node; the reasons hold
+  escaped quotes that defeat grep.
+- `compile-diff <subtree>` reads only the checked-in subset under
+  `packages/test262-runner/test262/test`; drop probe files in a new
+  directory there, run, and delete the directory.
+- On a 32-core host the whole-tree sweep at `--jobs 16` takes about four
+  minutes, so remeasuring after a change is cheap.
