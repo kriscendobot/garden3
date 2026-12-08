@@ -1,0 +1,11 @@
+rows:
+  - arc: "maintainer"
+    elapsed_s: 253
+    host: "endolin-garden-ece02cb4"
+    id: "ih-press-20261208t0022"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "press"
+    source: "none"
+    ts: "2026-12-08T00:31:07Z"
