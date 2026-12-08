@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-07"
+updated: "2026-12-08"
 ---
 
 # Plot brief
@@ -14,6 +14,9 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- If `garden project add` fails with git's "dubious ownership" on the
-  garden's mirror, run `git config --global --add safe.directory <mirror path>`
-  from outside any checkout (your home is not a repository), then add again.
+- Iron Horse engine builds in a slot: the press note's recipe works as given
+  (gnu `rust-std` into a scratch copy of the 1.91.1 toolchain, zig 0.13 as
+  cc, c++ and ar with `--target=` dropped, Rust 1.88.0 for clippy and fmt).
+  The full gate set, including a whole-tree `full-run.sh` sweep, then fits in
+  about 25 minutes when the lanes run in parallel with separate target
+  directories.
