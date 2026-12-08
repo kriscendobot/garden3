@@ -14,12 +14,8 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Iron Horse (rust/engine) builds in a slot: copy
-  /opt/garden/cap/rust/1.91.1/toolchain into scratch, add the
-  x86_64-unknown-linux-gnu rust-std from static.rust-lang.org, and set
-  `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu` with zig 0.13 as linker, `CC`
-  and `AR` through a wrapper that drops `--target=` and passes `-target
-  x86_64-linux-gnu`. Keep TMPDIR, CARGO_HOME and the zig cache in scratch. A
-  sparse, blobless fetch of `xs/` into c/moddable at the gitlink feeds the
-  oracle. Commit as `<job id> (builder) <noreply@anthropic.com>`, set in the
-  checkout.
+- Profiling Iron Horse in a slot: `perf_event_paranoid` is 4 here, so `perf` and
+  `samply` cannot sample. A scratch crate with a path dependency on `ironhorse-vm` and
+  the `pprof` crate (SIGPROF sampling, no `perf_event`) works; it segfaults in its own
+  unwinder about one run in five, so rerun rather than debug. Build it with
+  `[profile.release] debug = 1` for inlined frame names (ih-perf-d8, 2026-12-08).
