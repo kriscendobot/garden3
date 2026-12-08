@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-08"
+updated: "2026-11-17"
 ---
 
 # Plot brief
@@ -14,16 +14,12 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-
-## Lessons
-
-- Building `rust/engine` in a slot (ih-cov-d5, 2026-12-08): copy
-  `/opt/garden/cap/rust/1.91.1/toolchain` into `scratch/`, lay the gnu `rust-std` tarball's
-  `lib/rustlib/x86_64-unknown-linux-gnu/lib` beside the musl one, and use zig 0.14 as `cc`,
-  `c++`, `ar` and the cargo linker through a wrapper that drops `--target=` and passes
-  `-target x86_64-linux-gnu`, with `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu` and
-  `TMPDIR`, `CARGO_HOME`, `CARGO_TARGET_DIR` under `scratch/`. The release build of the
-  test262 runner takes about four minutes, the whole-tree sweep at `--jobs 16` another
-  four. `garden project add` needs `safe.directory` in `~/.gitconfig`, written with
-  `git config --global` from a directory outside the home, because the home's `.git` is a
-  tombstone.
+- Iron Horse security measurement: a job with no `lends` cannot fetch
+  `c/moddable`, so the XS oracle and every `differential_*` arm will not build.
+  Measure oracle-free instead — a one-file crate depending only on
+  `ironhorse-vm` and `ironhorse-compile` by path, built release with
+  `debug-assertions` and `overflow-checks` on. A mutation floor over
+  `run_program_bounded` (decoder), `compile_atoms` (compiler), and a
+  stack-sized `run_bounded` thread (guest), seeded from the checked-in fuzz
+  corpora and `computrons.tsv`, finds real host-crash panics the seed-only
+  floor misses.
