@@ -15,22 +15,15 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
 
-## Building Rust in a slot
+## Lessons
 
-The slot's toolchain has only the musl standard library and no C compiler.
-What worked for `rust/engine` (Iron Horse), all under `scratch/`:
-
-- `garden project add` failing on "dubious ownership": add the bare
-  repository to `safe.directory` with `git config --file ~/.gitconfig`.
-- Download `rust-std-<version>-x86_64-unknown-linux-gnu.tar.xz` from
-  static.rust-lang.org and zig from ziglang.org. Build a sysroot of symlinks
-  into the toolchain plus the gnu `lib/rustlib/x86_64-unknown-linux-gnu/lib`,
-  and pass it as `RUSTFLAGS="--sysroot ..."`. Do not wrap `rustc` in a
-  `/bin/sh` script: dash drops `CARGO_BIN_EXE_<name-with-hyphens>`, and tests
-  that use `env!` on it stop compiling.
-- Linker and `CC`: a wrapper running `zig cc -target x86_64-linux-gnu.2.28`
-  that drops cc-rs's `--target=...` argument. Set `TMPDIR` in scratch.
-- `c/moddable`: extract the pinned commit's tarball from codeload.github.com
-  into the empty submodule path; git status stays clean.
-- CI's fmt and clippy use 1.88.0: install `rustc`, `rust-std`, `clippy` and
-  `rustfmt` 1.88.0 tarballs with their `install.sh --prefix=scratch/...`.
+- Building `rust/engine` in a slot (ih-cov-d5, 2026-12-08): copy
+  `/opt/garden/cap/rust/1.91.1/toolchain` into `scratch/`, lay the gnu `rust-std` tarball's
+  `lib/rustlib/x86_64-unknown-linux-gnu/lib` beside the musl one, and use zig 0.14 as `cc`,
+  `c++`, `ar` and the cargo linker through a wrapper that drops `--target=` and passes
+  `-target x86_64-linux-gnu`, with `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu` and
+  `TMPDIR`, `CARGO_HOME`, `CARGO_TARGET_DIR` under `scratch/`. The release build of the
+  test262 runner takes about four minutes, the whole-tree sweep at `--jobs 16` another
+  four. `garden project add` needs `safe.directory` in `~/.gitconfig`, written with
+  `git config --global` from a directory outside the home, because the home's `.git` is a
+  tombstone.
