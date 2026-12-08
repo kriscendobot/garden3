@@ -14,9 +14,8 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Iron Horse engine builds in a slot: the press note's recipe works as given
-  (gnu `rust-std` into a scratch copy of the 1.91.1 toolchain, zig 0.13 as
-  cc, c++ and ar with `--target=` dropped, Rust 1.88.0 for clippy and fmt).
-  The full gate set, including a whole-tree `full-run.sh` sweep, then fits in
-  about 25 minutes when the lanes run in parallel with separate target
-  directories.
+- Slots have no Python. When a project's gate is a Python script, port the
+  part you need to Node in `scratch/`, prove the port on the base (a digest
+  or count it reproduces), and say in the report that the original was not run.
+- If `garden project add` fails with git's "dubious ownership", add the
+  repository to `safe.directory` in the slot's own `~/.gitconfig` (HOME is the slot).
