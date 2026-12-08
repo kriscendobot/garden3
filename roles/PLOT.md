@@ -14,8 +14,9 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Rust engine builds here: install the downloaded gnu `rust-std` into a scratch
-  copy of the cap toolchain, use `zig cc -target x86_64-linux-gnu.2.28` as CC
-  and linker (through a wrapper that drops cc-rs's `--target=`), and write
-  `[safe] directory = *` into `$HOME/.gitconfig` by hand before
-  `garden project add`.
+- Slots have no Python. To exercise a project's Python gate, port the part you need
+  to a Node script in `scratch/`, validate it against a known pass and a known failure,
+  and report that the real gate did not run.
+- `garden project add` can fail on git's "dubious ownership" check for the shared mirror;
+  run `git config --file ~/.gitconfig --add safe.directory <mirror path>` from outside the
+  home first. Branches in the mirror that are not in the checkout resolve by commit id.
