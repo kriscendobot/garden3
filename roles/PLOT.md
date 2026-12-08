@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-07"
+updated: "2026-12-08"
 ---
 
 # Plot brief
@@ -15,22 +15,13 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
 
-## Building Iron Horse in a slot
+## Lessons
 
-The slot's Rust has only the musl standard library and no C toolchain, and
-`/tmp` is noexec. What worked (2026-12-07, Rust 1.91.1):
-
-- Download `rust-std-<ver>-x86_64-unknown-linux-gnu.tar.xz` and zig into
-  `scratch/`, check both hashes, and build a scratch sysroot: copy the
-  toolchain's `bin/` and its `lib/*.so*` (rustc finds its sysroot from the
-  real path of `librustc_driver`, so symlinks do not work), symlink the rest
-  of `lib/rustlib`, and add the gnu `lib/rustlib/x86_64-unknown-linux-gnu/lib`.
-- Linker, `CC` and `CXX`: a wrapper running `zig cc -target
-  x86_64-linux-gnu.2.28` (and `zig c++`) that drops `--target=*`; set
-  `TMPDIR` and `ZIG_GLOBAL_CACHE_DIR` under `scratch/`.
-- `full-run.sh` wants `c/moddable` as a clean git checkout at the gitlink:
-  `git init`, sparse-checkout `/xs/`, `fetch --depth 1 --filter=blob:none`
-  the pinned commit, and move it into `c/moddable`. Commits need a local
-  `user.name`/`user.email` in the checkout, and `garden project add` needs
-  `safe.directory` in `~/.gitconfig`.
-- There is no Python: port what a `benches/*.py` gate compares, and say so.
+- Iron Horse (rust/engine) builds in a slot with the cap Rust copied into
+  scratch, the gnu rust-std tarball laid into it, and zig as cc, c++, ar and
+  linker through wrappers that drop cc-rs's `--target=` and pass
+  `-target x86_64-linux-gnu`; set `CARGO_BUILD_TARGET`, `TMPDIR`,
+  `CARGO_HOME` and the zig cache in scratch. A whole-tree test262 sweep with
+  `--jobs 16` takes about ten minutes; commit first, as it needs a clean tree.
+- Background commands stop at ten minutes unless given a longer `timeout`;
+  give long test lanes one.
