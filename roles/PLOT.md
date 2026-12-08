@@ -15,13 +15,18 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
 
-## Lessons
+## Building the Rust engine in a slot
 
-- Iron Horse (rust/engine) builds in a slot with the cap Rust copied into
-  scratch, the gnu rust-std tarball laid into it, and zig as cc, c++, ar and
-  linker through wrappers that drop cc-rs's `--target=` and pass
-  `-target x86_64-linux-gnu`; set `CARGO_BUILD_TARGET`, `TMPDIR`,
-  `CARGO_HOME` and the zig cache in scratch. A whole-tree test262 sweep with
-  `--jobs 16` takes about ten minutes; commit first, as it needs a clean tree.
-- Background commands stop at ten minutes unless given a longer `timeout`;
-  give long test lanes one.
+The slot's Rust has only the musl standard library and there is no C toolchain.
+Into `scratch/`: the matching `rust-std-<ver>-x86_64-unknown-linux-gnu` from
+static.rust-lang.org as a sysroot (`RUSTFLAGS` and `RUSTDOCFLAGS` `--sysroot`), zig 0.13 behind
+`CC`, `AR` and the gnu linker variable (wrappers that run `zig cc -target x86_64-linux-gnu.2.36`,
+dropping `--target=*`, and `zig ar`), `TMPDIR`, and `rustdoc` from that version's `rustc`
+component for doctests.
+CI's 1.88.0 rustfmt and Clippy install from the `rustc`, `rust-std`, `clippy` and `rustfmt`
+components with each `install.sh --prefix`; run them with that prefix as sysroot and a separate
+target directory.
+Python comes from python-build-standalone; Moddable must be a real git checkout at the gitlink
+(`git fetch --depth 1` of the pinned commit) for `full-run.sh`.
+If `garden project add` reports dubious ownership, add the repository to `safe.directory` in
+`$HOME/.gitconfig`.
