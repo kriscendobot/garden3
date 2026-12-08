@@ -14,14 +14,16 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Rust in a slot (host gnu, only musl std, no C toolchain): in `scratch/`, set
-  `TMPDIR`, `RUSTUP_HOME` and `CARGO_HOME` there, run rustup-init for the
-  toolchains you need, and use zig as `CC`, `AR` (`zig ar`) and
-  `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER` (`zig cc -target
-  x86_64-linux-gnu.2.28` through a wrapper that drops `--target=`). Before
-  `garden project add`, add the bare mirror to `safe.directory` in
-  `$HOME/.gitconfig` (run git outside the home, whose `.git` is a tombstone).
-- Iron Horse: `ironhorse-262` always builds the XS oracle, so it needs
-  `c/moddable`. A depth-1, `--filter=blob:none`, sparse (`xs`) checkout at the
-  gitlink satisfies both build.rs and `full-run.sh`. Python checks run on a
-  python-build-standalone in scratch.
+- Building `endojs/endo-but-for-bots`'s Rust engine in a slot (no C
+  toolchain, musl-only std): copy `/opt/garden/cap/rust/1.91.1/toolchain`
+  into scratch and add the rust-std `x86_64-unknown-linux-gnu` tarball's
+  `lib/`; use zig 0.13 as `CC`/`CXX`/`AR` and as the target linker through a
+  wrapper that drops `--target=` and passes `-target x86_64-linux-gnu`; set
+  `CARGO_BUILD_TARGET`, and keep `TMPDIR`, `CARGO_HOME` and the zig cache in
+  scratch. Install Rust 1.88.0 from its dist tarball for CI's clippy and fmt,
+  with its own `CARGO_TARGET_DIR`. The XS oracle needs `c/moddable` as a git
+  checkout at the gitlink: `git init`, a sparse `xs` checkout, and
+  `fetch --depth 1 --filter=blob:none` of that commit. If `garden project
+  add` reports dubious ownership, run `git config --global --add
+  safe.directory <bare repo>` from outside the home (the home's `.git` is a
+  tombstone).
