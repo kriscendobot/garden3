@@ -17,23 +17,26 @@ genome: workers on this plot may improve it, and other plots have their own.
 
 ## Building Rust in a slot
 
-The slot has `cargo` 1.91.1 with only the musl standard library, no C
-toolchain, no `rustdoc` and no Python, and `/tmp` is noexec. Iron Horse
-builds with all of this in `scratch/`:
+The slot has no C toolchain and only the musl standard library for a gnu host
+rustc; this is what worked for `rust/engine` (2026-12-08):
 
-- The gnu standard library: unpack
-  `static.rust-lang.org/dist/rust-std-1.91.1-x86_64-unknown-linux-gnu.tar.xz`
-  into a sysroot of symlinks to `rustc --print sysroot`'s `lib/*`, and pass
-  `RUSTFLAGS=--sysroot=<it>` (and `RUSTDOCFLAGS` the same). `rustdoc` comes
-  from that release's `rustc` tarball, into `<sysroot>/bin`, as `RUSTDOC`.
-- zig 0.13.0 as the linker and C compiler, `-target x86_64-linux-gnu.2.31`.
-  The linker wrapper drops `-fuse-ld=lld`, `-B*` and `--target=*` and
-  turns `-lgcc_s` into `-lunwind`; the `CC`/`CXX` wrappers drop `--target=*`.
-- `TMPDIR`, `CARGO_HOME`, `CARGO_TARGET_DIR` and the zig caches in scratch.
-- The XS oracle: a sparse (`/xs/`), depth-1 fetch of Moddable-OpenSource/moddable
-  at the gitlink, with its `.git` inside `c/moddable`, so `full-run.sh`
-  sees a clean submodule. git refuses the garden's repositories as dubious
-  ownership until `~/.gitconfig` has `safe.directory`.
-- CI's clippy and rustfmt are 1.88.0: install the `rustc`, `cargo`,
-  `rust-std`, `clippy` and `rustfmt` tarballs into a prefix with their
-  `install.sh`. For Python checks, port the script to Node in scratch.
+- `garden project add` fails with "dubious ownership" until
+  `GIT_CONFIG_GLOBAL` names a file in `scratch/` holding
+  `[safe] directory = *` (`git config --global` fails on the home's
+  tombstone `.git`).
+- Make a sysroot in `scratch/`: symlink the toolchain's `lib/*` and
+  `lib/rustlib/*`, add `rust-std-<version>-x86_64-unknown-linux-gnu` from
+  static.rust-lang.org under `lib/rustlib/x86_64-unknown-linux-gnu/lib`, and
+  set `RUSTFLAGS=--sysroot ...`. For doctests, copy `rustdoc` from the
+  matching `rustc-<version>` tarball into the sysroot's `bin/` and set
+  `RUSTDOC`.
+- Use zig (ziglang.org) as linker and C compiler through wrappers that run
+  `zig cc -target x86_64-linux-gnu.2.28` and drop cc-rs's `--target=` flag;
+  set `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER`, `CC`, `CXX`, `AR`,
+  `TMPDIR` and `ZIG_*_CACHE_DIR` to `scratch/`.
+- CI's pinned 1.88.0 clippy and rustfmt install from their tarballs with
+  `install.sh --prefix=scratch/...`; run clippy with `RUSTC` set to that
+  rustc and without the sysroot flag.
+- Python: python-build-standalone's `install_only` tarball.
+- `full-run.sh` needs `c/moddable` as a real checkout at the gitlink:
+  `git init` there and `git fetch --depth 1` the pinned commit.
