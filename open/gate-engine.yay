@@ -1,0 +1,18 @@
+after:
+  - "pin"
+arc: "maintainer"
+attempts: 0
+body: "Project: endojs/endo-but-for-bots, base llm at 7c636a85fa. The original request is target 02 of the Iron Horse security ratchet (ih-sec-i16): Intl.Segmenter's make_segment_data_object (rust/engine/ironhorse-vm/src/interp/natives/intl.rs, about line 334) clones the whole input and allocates a fresh full-input string for every segment's `input` field, so iteration is quadratic in host time and memory. Two other lanes change the same engine: keep to the files named here and list every file you touch in your report. Leave buffer.rs alone (pull request 1746). The slot has no C toolchain and only the musl Rust standard library: build with a downloaded gnu standard library and zig as the linker in scratch/, with TMPDIR in scratch/ because /tmp is noexec. No recipe for this is checked in to roles/PLOT.md in this home; if you work one out, add it there in a few lines. If `garden project add` fails with git's \"dubious ownership\" error on the bare repository, report it as a garden fault; do not edit global git config to work around it unless your brief allows.\n\nStarts from: the branch step `pin` committed (named in its report); the change and its pinning test are in place.\n\nRun in rust/engine, and record each command and its result:\n- cargo test --locked with --features store-integrity, and again with --features deterministic-math (the engine lane);\n- golden_computrons (must be unchanged: run it, do not edit it) and gc_visitation_registry;\n- cargo clippy -D warnings and cargo fmt --check with CI's pinned toolchain (read rust-toolchain or the CI workflow for the version).\nA failure is fixed in the code, never by weakening a test or rewriting a baseline. Commit fixes on the branch. If a test fails on llm itself too, show that and leave it. Report every result and every file touched."
+id: "gate-engine"
+level: 0
+plans: 0
+posted_at: "2026-12-08T23:53:02Z"
+posted_by: "ih-sec-i16-plan"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "planner"
+step_of: "ih-sec-i16-plan"
+step_of_plan: 1
+title: "Segmenter: engine lane, clippy and fmt gates"
