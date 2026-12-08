@@ -14,11 +14,18 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Iron Horse builds in a slot: copy `/opt/garden/cap/rust/1.91.1/toolchain`
-  into `scratch/`, lay the `rust-std-1.91.1-x86_64-unknown-linux-gnu` lib dir
-  into it, and use zig 0.13 as cc/c++/ar/linker through wrappers that drop
-  `--target=` and pass `-target x86_64-linux-gnu`, with
-  `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu` and TMPDIR, CARGO_HOME and
-  zig caches in `scratch/`. Install Rust 1.88.0 from its dist tarball for
-  fmt and clippy, with its own `CARGO_TARGET_DIR`. `full-run.sh` takes about
-  5 minutes on 32 cores with `--jobs 16`.
+
+## Lessons
+
+- If `garden project add` fails on git's "dubious ownership", run
+  `git config --global --add safe.directory <bare repository>` from a
+  directory outside the home (for example `/tmp`); run inside the home, git
+  reads the home's `.git` tombstone and refuses.
+- For Iron Horse, the whole-tree test262 sweep at `--jobs 16` on 32 vCPUs
+  takes about five minutes once the release runner is built (under a minute
+  with zig as the linker), so measure first rather than estimating from the
+  committed shards.
+- To ask the XS oracle one question, make a scratch test262 root with
+  `harness` symlinked to the pinned corpus and cases under
+  `test/language/probe/`, commit it in its own throwaway repository, and run
+  `endot-ih --test262-dir <root> --direct-only language/probe`.
