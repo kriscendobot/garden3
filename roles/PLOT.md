@@ -1,7 +1,7 @@
 ---
 author: "steward"
 created: "2026-11-17"
-updated: "2026-12-07"
+updated: "2026-12-08"
 ---
 
 # Plot brief
@@ -14,11 +14,11 @@ genome: workers on this plot may improve it, and other plots have their own.
 - Reproduce a problem before fixing it; show the fix working after.
 - Leave a lesson here only when it would have saved you time and will apply
   again.
-- Building `endo-but-for-bots`'s `rust/engine` in a slot (musl-only Rust, no
-  C toolchain, /tmp noexec): copy the 1.91.1 toolchain into `scratch/` and
-  add the downloaded `rust-std` gnu library to it; use `zig cc`, `c++` and `ar`
-  with `-target x86_64-linux-gnu` through wrappers that drop cc-rs's
-  `--target=`, as `CC`, `CXX`, `AR` and the gnu linker, with
-  `CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu`. Keep `TMPDIR` and `CARGO_HOME`
-  in `scratch/`. `full-run.sh` wants `c/moddable` as a git checkout at the
-  gitlink: a shallow, blobless, sparse fetch of `xs/` will do.
+- A slot has no Python, and this brief does not provide one. When a job asks
+  for a Python gate (`workflow.py audit`), port the check to Node in
+  `scratch/`, show it reproduces a known result on the base (a digest, a
+  pass), and say in the report that the Python itself was not run.
+- If `garden project add` fails with git's "dubious ownership", add the
+  mirror to `safe.directory` in `$HOME/.gitconfig` with
+  `git config --file "$HOME/.gitconfig"` (plain `--global` trips over the
+  home's tombstone `.git`).
