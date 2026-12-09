@@ -1,9 +1,9 @@
 reports: []
 repos:
   "endojs/endo-but-for-bots":
-    cursor: "2026-12-09T15:28:42Z"
+    cursor: "2026-12-09T23:34:33Z"
     seen:
-      - 7556185472
+      - 7569439268
   "kriscendobot/cosgov":
     cursor: "2026-11-18T03:18:32Z"
     seen: []
