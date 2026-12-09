@@ -1,0 +1,17 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: "Part of the Iron Horse security ratchet, target 02 (ih-sec-i16). Every ih-sec-i16 step is blocked on the checkout: `garden project add endojs/endo-but-for-bots 7c636a85fa` fails in a slot with git's \"detected dubious ownership\" error on /home/kris/garden/repositories/endojs-endo-but-for-bots.git (owned by steward; slots run as their own account). Confirmed again on 2026-12-09 at 00:10Z by ih-sec-i16-build-recipe-plan.\n\nStarts from: the shed as exported into your home. src/project.js runs `git -c safe.directory=* clone --shared ... <bare> <dest>`; the clone's own process honors that, but the upload-pack it spawns for the local transport does not, so it refuses the repository. The other git calls on the bare repository (rev-parse, symbolic-ref) already work.\n\nProbe that worked (ih-sec-i16-build-recipe-plan, in scratch/, git 2.47.3): adding `--upload-pack \"git -c safe.directory=* upload-pack\"` to the clone made it succeed and produce a .git. Treat this as a lead, not a proof.\n\nDo:\n1. Reproduce the failure with your home's own CLI (`node bin/garden project add endojs/endo-but-for-bots 7c636a85fa`, or however bin/ in your home runs src/), not /opt/garden/cap/bin/garden.\n2. Fix makeProjects.add in src/project.js (likely the --upload-pack option above on the clone call). Do not edit global git config, do not set safe.directory in any config file, do not clone by other means.\n3. Add or extend a test under test/ that checks the clone call carries the option (the module takes `run` as a power, so a fake run can record the arguments).\n4. Show it working: with your patched src, `project add` makes worktrees/endojs/endo-but-for-bots at 7c636a85fa on branch job/<your id>/<gen>. Then run `node --test` and `scripts/lint.sh` in your home.\n5. Your home's changes to src/ and test/ are discarded, so write the change as a patch to outbox/project-clone-fix.patch (git diff format, applies to the shed with `git apply`), and say in outbox/report.md what you ran and what it printed.\n\nFiles you may touch: src/project.js, its test under test/, scratch/, outbox/. Nothing in any project checkout.\n\nDone: outbox/project-clone-fix.patch, with a passing test, and a report showing project add succeeding in a slot with it. The maintainer must land it on origin/shed before ih-sec-i16-build-recipe-run can check out; say so at the top of the report."
+id: "ih-sec-i16-clone-fix"
+level: 0
+plans: 0
+posted_at: "2026-12-09T00:12:50Z"
+posted_by: "ih-sec-i16-build-recipe-plan"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "builder"
+step_of: "ih-sec-i16-build-recipe-plan"
+step_of_plan: 1
+title: "Garden fault: make garden project add clone the steward-owned bare repository"

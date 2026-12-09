@@ -1,25 +1,37 @@
-after: []
+after:
+  - "ih-sec-i16-build-recipe-run"
+  - "ih-sec-i16-clone-fix"
+  - "ih-sec-i16-toolchain-recipe"
 arc: "maintainer"
 attempts: 1
 body: "`ih-sec-i16-build-recipe` ran out of time and handed off. Plan the steps that remain, all the way to\ncompletion, and dispatch them as your children. Do not do the work yourself.\n\nWhat was asked:\n\nPart of the Iron Horse security ratchet, target 02 (ih-sec-i16): Intl.Segmenter's make_segment_data_object (rust/engine/ironhorse-vm/src/interp/natives/intl.rs, about line 334) clones the whole input and allocates a fresh full-input string for every segment's `input` field. This step only makes the crate buildable; it changes no project file.\n\nStarts from: llm at 7c636a85fa. Nothing is on any branch yet: job/ih-sec-i16-baseline/1 does not exist, and job/ih-sec-i16/1 sits at 7c636a85fa with no commits of its own. No build recipe exists in roles/PLOT.md.\n\nRules (from the original request):\n- Check out with `garden project add endojs/endo-but-for-bots 7c636a85fa`. If it fails with git's \"dubious ownership\" error on the bare repository, stop at once: report it as a garden fault (src/project.js clones the steward-owned bare repository; git's local transport drops the `-c safe.directory=*` it passes, so upload-pack refuses the repository) and hand off. Do not edit global git config and do not clone by other means. On 2026-12-09 at 00:05Z this still failed; the fix is described in the planner's report (ih-sec-i16-baseline-plan).\n- Two other lanes change the same engine. Touch only the files named here; list every file you touch in your report. Leave buffer.rs alone (pull request 1746).\n- The slot has no C toolchain and only the musl Rust standard library. Build with a downloaded gnu standard library and zig as the linker, all under scratch/, with TMPDIR in scratch/ because /tmp is noexec.\n\nDo:\n1. Check out llm at 7c636a85fa as above.\n2. Get `cargo test -p ironhorse-vm` to build and run in this slot: download the x86_64-unknown-linux-gnu rust-std matching the installed rustc into scratch/, use zig (downloaded into scratch/) as the linker through a small wrapper, set TMPDIR under scratch/. Run at least `cargo test -p ironhorse-vm --no-run`, then one real test, and note how long a cold build takes.\n3. Write the recipe into roles/PLOT.md in a few lines (download URLs with versions, the env vars or .cargo config, the linker wrapper), so later steps can copy it. That file is this plot's genome and survives your run.\n\nFiles you may touch: roles/PLOT.md, and anything under scratch/. No project file.\n\nReport: the recipe, what you ran and what it printed, the cold build time. Done: roles/PLOT.md holds a recipe you used to build and run a test of ironhorse-vm.\nWhat it says is done: Ran the checkout once; it failed as above. No project checkout exists, nothing was built, no commit was made, roles/PLOT.md is unchanged.\nWhat it says remains: Fix src/project.js in the shed so the clone of the steward-owned bare repository works (see the fix described in the ih-sec-i16-baseline-plan report), then rerun this step unchanged.,Step 1: check out llm at 7c636a85fa with garden project add.,Step 2: build cargo test -p ironhorse-vm with a downloaded x86_64-unknown-linux-gnu rust-std and zig as linker under scratch/, TMPDIR under scratch/; run --no-run, one real test, time the cold build.,Step 3: write the recipe into roles/PLOT.md.\nIts work is on the branch job/ih-sec-i16-build-recipe/1 of each project it checked out.\n"
-claim:
-  at: "2026-12-09T00:10:22Z"
-  expires_at: "2026-12-09T01:00:52Z"
-  generation: 1
-  host: "endolin-garden-ece02cb4"
-  plot: ""
-  window_s: 2400
-  worker: "endolin-garden-ece02cb4-w"
+cost:
+  elapsed_s: 141
+  engagements: 1
+  tokens: 0
 cost_under:
   elapsed_s: 33
   engagements: 1
   tokens: 0
 envelope: "maintainer"
 generation: 1
+hold:
+  at: "2026-12-09T00:12:50Z"
+  reason: "plan"
 id: "ih-sec-i16-build-recipe-plan"
 level: 1
+plan_log:
+  - at: "2026-12-09T00:12:50Z"
+    elapsed_s: 141
+    n: 1
+    reason: "the original step was blocked on a garden fault (the checkout of the steward-owned bare repository) and planned nothing else"
+    steps:
+      - "ih-sec-i16-clone-fix"
+      - "ih-sec-i16-toolchain-recipe"
+      - "ih-sec-i16-build-recipe-run"
+    window_s: 2400
 planner: true
-plans: 0
+plans: 1
 posted_at: "2026-12-09T00:07:58Z"
 posted_by: "ih-sec-i16-build-recipe"
 priority: 1
@@ -30,6 +42,10 @@ requires: []
 role: "planner"
 step_of: "ih-sec-i16-baseline-plan"
 step_of_plan: 1
+steps:
+  - "ih-sec-i16-build-recipe-run"
+  - "ih-sec-i16-clone-fix"
+  - "ih-sec-i16-toolchain-recipe"
 title: "Plan the rest of: Segmenter: get cargo test -p ironhorse-vm building in a slot and write the recipe"
 under:
   ih-sec-i16-build-recipe:

@@ -1,0 +1,17 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: "Part of the Iron Horse security ratchet, target 02 (ih-sec-i16). This step needs no project checkout, so it does not wait on the clone fix.\n\nStarts from: nothing built. roles/PLOT.md has no build recipe. The original step (ih-sec-i16-build-recipe) says the slot has no C toolchain and only the musl Rust standard library, and /tmp is noexec. Note: on 2026-12-09 `rustc -vV` in a slot printed rustc 1.91.1 (ed61e7d7e 2025-11-07), host x86_64-unknown-linux-gnu; check what is really installed (`rustc --print sysroot`, the lib/rustlib/ targets there, `cc`, `ld`) before you assume either way, and say what you found.\n\nDo:\n1. Set TMPDIR to a directory under scratch/. Download into scratch/ the x86_64-unknown-linux-gnu rust-std matching the installed rustc (https://static.rust-lang.org/dist/rust-std-<version>-x86_64-unknown-linux-gnu.tar.xz) if it is missing, and a zig release (https://ziglang.org/download/). If the installed sysroot is not writable, build a sysroot under scratch/ (copy or symlink the installed one, add the gnu rust-std) and point rustc at it.\n2. Write a small linker wrapper under scratch/ (for example a shell script that runs `zig cc -target x86_64-linux-gnu \"$@\"`, dropping flags zig rejects) and wire it with CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER (or a .cargo/config.toml under scratch/ via CARGO_HOME), plus CC/AR for build scripts that compile C.\n3. Prove it on a throwaway crate under scratch/: `cargo new`, add one #[test], run `cargo test` with the recipe, and see the test pass. Prefer a crate that also has a build script or a proc-macro dependency available offline if you can, since ironhorse-vm will need both host and target linking.\n4. Write the recipe into roles/PLOT.md in a few lines: the download URLs with exact versions, the env vars (or config), the wrapper's text, and the TMPDIR rule. Mark it \"verified on a throwaway crate, not yet on ironhorse-vm\".\n\nFiles you may touch: roles/PLOT.md, and anything under scratch/. No project file.\n\nDone: roles/PLOT.md holds a recipe you used to build and run a test of a throwaway crate in this slot; your report has the commands and what they printed."
+id: "ih-sec-i16-toolchain-recipe"
+level: 0
+plans: 0
+posted_at: "2026-12-09T00:12:50Z"
+posted_by: "ih-sec-i16-build-recipe-plan"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "builder"
+step_of: "ih-sec-i16-build-recipe-plan"
+step_of_plan: 1
+title: "Segmenter: work out the gnu rust-std plus zig linker recipe for this slot and write it into roles/PLOT.md"
