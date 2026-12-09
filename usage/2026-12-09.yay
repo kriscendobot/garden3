@@ -199,3 +199,13 @@ rows:
     role: "planner"
     source: "none"
     ts: "2026-12-09T02:27:24Z"
+  - arc: "maintainer"
+    elapsed_s: 1
+    host: "endolin-garden-ece02cb4"
+    id: "ih-sec-i16-build-recipe-run-4-plan"
+    level: 1
+    outcome: "failed"
+    pool: "claude-endolin"
+    role: "planner"
+    source: "none"
+    ts: "2026-12-09T02:45:49Z"
