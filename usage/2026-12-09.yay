@@ -379,3 +379,13 @@ rows:
     role: "press"
     source: "none"
     ts: "2026-12-09T17:17:47Z"
+  - arc: "maintainer"
+    elapsed_s: 171
+    host: "endolin-garden-ece02cb4"
+    id: "ih-press-20261209t1814"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "press"
+    source: "none"
+    ts: "2026-12-09T18:18:04Z"
