@@ -1,7 +1,17 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: "Starts from nothing: no branch of endojs/endo-but-for-bots has work for this. Attempts run-2, run-3, run-4 and their planners made no commits; the base is llm at 7c636a85fa.\n\nContext: part of the Iron Horse security ratchet, target 02 (ih-sec-i16): Intl.Segmenter's make_segment_data_object (rust/engine/ironhorse-vm/src/interp/natives/intl.rs, about line 334) clones the whole input and allocates a fresh full-input string for every segment's `input` field. This step only makes the crate buildable and records how; it changes no project file.\n\nTwo prerequisites, both the maintainer's. At 2026-12-09T02:25Z (the run-4 planner, in its slot) roles/PLOT.md still held no Rust build recipe; run-3 failed `garden project add` with git's \"dubious ownership\" error. This is the fifth attempt; four failed on the missing recipe. If either is still missing, it fails the same way.\n- The patch from ih-sec-i16-clone-fix-upload-pack (outbox/project-upload-pack.patch) on origin/shed, so that `garden project add` can clone.\n- The Rust build recipe from ih-sec-i16-toolchain-recipe-2 in roles/PLOT.md.\n\nRules:\n- First, before anything else, look in roles/PLOT.md for a Rust build recipe. If there is none, stop at once: write outbox/report.md saying the recipe has still not reached the plot, and finish. Do not spend the run.\n- Then check out with `garden project add endojs/endo-but-for-bots 7c636a85fa`. If it fails with \"dubious ownership\", stop at once the same way, saying the shed patch has still not landed. Do not edit global git config and do not clone by other means.\n- Two other lanes change the same engine. Touch no project file. Leave buffer.rs alone (pull request 1746).\n- The slot has cargo and rustc (the rust capability) but no C toolchain. Build only with the recipe in roles/PLOT.md, everything under scratch/, TMPDIR under scratch/ because /tmp is noexec.\n\nDo:\n1. Check out as above.\n2. Follow roles/PLOT.md exactly. From the checkout's Rust workspace, run `cargo test -p ironhorse-vm --no-run` in the background, timed, and watch it; keep each command well inside your clock. If the cold build has not finished with 12 minutes left, stop it and hand off with how far it got (crates compiled, elapsed time) and any correction the recipe needed.\n3. Run one real test, for example one in the intl natives (`cargo test -p ironhorse-vm <name>`), and see it pass.\n4. Correct roles/PLOT.md where the crate needed more than the throwaway crate did, record the cold build time, and change the recipe's mark to \"verified on cargo test -p ironhorse-vm at 7c636a85fa\".\n\nFiles you may touch: roles/PLOT.md, and anything under scratch/. List every file you touched in your report.\n\nReport: the recipe, what you ran and what it printed, the cold build time. Done: roles/PLOT.md holds a recipe you used to build and run a test of ironhorse-vm."
+claim:
+  at: "2026-12-09T02:26:56Z"
+  expires_at: "2026-12-09T03:17:26Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "ih-sec-i16-build-recipe-run-5"
 level: 0
 plans: 0
