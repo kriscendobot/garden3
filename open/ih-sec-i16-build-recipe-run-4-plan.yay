@@ -12,9 +12,6 @@ cost_under:
   tokens: 0
 envelope: "maintainer"
 generation: 1
-hold:
-  at: "2026-12-09T02:25:50Z"
-  reason: "plan"
 id: "ih-sec-i16-build-recipe-run-4-plan"
 level: 1
 plan_log:
