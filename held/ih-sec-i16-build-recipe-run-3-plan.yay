@@ -1,25 +1,33 @@
-after: []
+after:
+  - "ih-sec-i16-build-recipe-run-4"
 arc: "maintainer"
 attempts: 1
 body: "`ih-sec-i16-build-recipe-run-3` ran out of time and handed off. Plan the steps that remain, all the way to\ncompletion, and dispatch them as your children. Do not do the work yourself.\n\nWhat was asked:\n\nStarts from nothing: no branch of endojs/endo-but-for-bots has work for this. job/ih-sec-i16-build-recipe-run-2/1 and the earlier attempts made no commits; the base is llm at 7c636a85fa.\n\nContext: part of the Iron Horse security ratchet, target 02 (ih-sec-i16): Intl.Segmenter's make_segment_data_object (rust/engine/ironhorse-vm/src/interp/natives/intl.rs, about line 334) clones the whole input and allocates a fresh full-input string for every segment's `input` field. This step only makes the crate buildable and records how; it changes no project file.\n\nTwo prerequisites, both the maintainer's. At 2026-12-09T02:10Z neither had landed: `garden project add endojs/endo-but-for-bots 7c636a85fa` failed with git's \"dubious ownership\" error, and roles/PLOT.md held no Rust build recipe.\n- The patch from ih-sec-i16-clone-fix-upload-pack (outbox/project-upload-pack.patch) on origin/shed, so that `garden project add` can clone.\n- The Rust build recipe from ih-sec-i16-toolchain-recipe-2 in roles/PLOT.md.\n\nRules:\n- Check out with `garden project add endojs/endo-but-for-bots 7c636a85fa`. Do this first. If it fails with \"dubious ownership\", stop at once and hand off, saying the shed patch has still not landed. Do not edit global git config and do not clone by other means.\n- If roles/PLOT.md has no Rust build recipe, stop at once and hand off, saying the recipe has still not reached the plot.\n- Two other lanes change the same engine. Touch no project file. Leave buffer.rs alone (pull request 1746).\n- The slot has no C toolchain. Build only with the recipe in roles/PLOT.md, everything under scratch/, TMPDIR under scratch/ because /tmp is noexec.\n\nDo:\n1. Check out as above.\n2. Follow roles/PLOT.md exactly. From the checkout's Rust workspace, run `cargo test -p ironhorse-vm --no-run` in the background, timed, and watch it; keep each command well inside your clock. If the cold build has not finished with 12 minutes left, stop it and hand off with how far it got (crates compiled, elapsed time) and any correction the recipe needed.\n3. Run one real test, for example one in the intl natives (`cargo test -p ironhorse-vm <name>`), and see it pass.\n4. Correct roles/PLOT.md where the crate needed more than the throwaway crate did, record the cold build time, and change the recipe's mark to \"verified on cargo test -p ironhorse-vm at 7c636a85fa\".\n\nFiles you may touch: roles/PLOT.md, and anything under scratch/. List every file you touched in your report.\n\nReport: the recipe, what you ran and what it printed, the cold build time. Done: roles/PLOT.md holds a recipe you used to build and run a test of ironhorse-vm.\n\nWhat it says is done: Nothing. No checkout was made and no file was changed. Global git config was not touched.\nWhat it says remains: The maintainer must land the upload-pack patch on origin/shed and put the Rust build recipe into roles/PLOT.md. Then the whole step runs again unchanged: check out llm at 7c636a85fa, build ironhorse-vm with `cargo test -p ironhorse-vm --no-run` per the recipe, run one intl natives test, and mark the recipe verified in roles/PLOT.md. Posting this step again before both land will fail the same way; this is the third attempt.\nIts work is on the branch job/ih-sec-i16-build-recipe-run-3/1 of each project it checked out.\n"
-claim:
-  at: "2026-12-09T02:16:31Z"
-  expires_at: "2026-12-09T03:07:01Z"
-  generation: 1
-  host: "endolin-garden-ece02cb4"
-  plot: ""
-  window_s: 2400
-  worker: "endolin-garden-ece02cb4-w"
+cost:
+  elapsed_s: 86
+  engagements: 1
+  tokens: 0
 cost_under:
   elapsed_s: 28
   engagements: 1
   tokens: 0
 envelope: "maintainer"
 generation: 1
+hold:
+  at: "2026-12-09T02:19:35Z"
+  reason: "plan"
 id: "ih-sec-i16-build-recipe-run-3-plan"
 level: 1
+plan_log:
+  - at: "2026-12-09T02:19:35Z"
+    elapsed_s: 86
+    n: 1
+    reason: "Both prerequisites are the maintainer's and had not landed at 2026-12-09T02:17Z; the remaining work is the original step, run once more after they land."
+    steps:
+      - "ih-sec-i16-build-recipe-run-4"
+    window_s: 2400
 planner: true
-plans: 0
+plans: 1
 posted_at: "2026-12-09T02:15:25Z"
 posted_by: "ih-sec-i16-build-recipe-run-3"
 priority: 1
@@ -30,6 +38,8 @@ requires: []
 role: "planner"
 step_of: "ih-sec-i16-build-recipe-run-2-plan"
 step_of_plan: 1
+steps:
+  - "ih-sec-i16-build-recipe-run-4"
 title: "Plan the rest of: Segmenter: check out llm at 7c636a85fa, build and test ironhorse-vm with the PLOT.md recipe, record it in PLOT.md"
 under:
   ih-sec-i16-build-recipe-run-3:
