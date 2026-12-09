@@ -169,3 +169,13 @@ rows:
     role: "planner"
     source: "none"
     ts: "2026-12-09T02:19:31Z"
+  - arc: "maintainer"
+    elapsed_s: 31
+    host: "endolin-garden-ece02cb4"
+    id: "ih-sec-i16-build-recipe-run-4"
+    level: 0
+    outcome: "handoff"
+    pool: "claude-endolin"
+    role: "planner"
+    source: "none"
+    ts: "2026-12-09T02:22:22Z"
