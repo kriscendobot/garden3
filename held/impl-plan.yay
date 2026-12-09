@@ -1,5 +1,5 @@
 after:
-  - "ih-sec-i16-baseline"
+  - "ih-sec-i16-baseline-plan"
   - "ih-sec-i16-cache"
   - "ih-sec-i16-close"
   - "ih-sec-i16-use"
@@ -42,7 +42,7 @@ hold:
   at: "2026-12-08T23:59:29Z"
   reason: "plan"
 id: "impl-plan"
-level: 1
+level: 2
 plan_log:
   - at: "2026-12-08T23:59:29Z"
     elapsed_s: 113
@@ -67,7 +67,7 @@ role: "planner"
 step_of: "ih-sec-i16-plan"
 step_of_plan: 1
 steps:
-  - "ih-sec-i16-baseline"
+  - "ih-sec-i16-baseline-plan"
   - "ih-sec-i16-cache"
   - "ih-sec-i16-close"
   - "ih-sec-i16-use"
