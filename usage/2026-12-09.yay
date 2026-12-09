@@ -49,3 +49,13 @@ rows:
     role: "builder"
     source: "none"
     ts: "2026-12-09T00:16:53Z"
+  - arc: "maintainer"
+    elapsed_s: 252
+    host: "endolin-garden-ece02cb4"
+    id: "ih-sec-i16-clone-fix"
+    level: 0
+    outcome: "done"
+    pool: "claude-endolin"
+    role: "builder"
+    source: "none"
+    ts: "2026-12-09T00:17:52Z"
