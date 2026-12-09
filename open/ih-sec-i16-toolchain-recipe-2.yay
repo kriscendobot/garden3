@@ -1,0 +1,17 @@
+after: []
+arc: "maintainer"
+attempts: 0
+body: "Starts from the slot as is. No project checkout. The recipe that ih-sec-i16-toolchain-recipe verified never reached the plot: roles/PLOT.md holds only the three generic norms (updated 2026-11-17), so it must be rewritten.\n\nWhat the planner saw in the slot on 2026-12-09: cargo and rustc 1.91.1 under /opt/garden/cap/bin, no rustup, no cc/gcc/clang/ld; the sysroot has rust-std for x86_64-unknown-linux-gnu and x86_64-unknown-linux-musl, and rust-lld under lib/rustlib/x86_64-unknown-linux-gnu/bin; no glibc crt files (/usr/lib/x86_64-linux-gnu/crt1.o and libc.so are absent); /tmp is a noexec tmpfs. The shed's rust/.cargo/config.toml links the musl target with `linker = \"rust-lld\"`. The open risk: build scripts and proc macros are compiled for the host (gnu) even with `--target x86_64-unknown-linux-musl`, and the gnu host has no linker and no crt files. Whether crates.io is reachable from the slot is not known.\n\nDo:\n1. Under scratch/, make a throwaway workspace whose test depends on a crate with a build script and a proc macro (for example a small local proc-macro crate plus a build.rs of its own). Set CARGO_HOME, CARGO_TARGET_DIR and TMPDIR under scratch/.\n2. Find the recipe that makes `cargo test` build and run there with no C toolchain. Try first: `--target x86_64-unknown-linux-musl` with `--config 'target.x86_64-unknown-linux-musl.linker=\"rust-lld\"'`; if host artifacts fail to link, try linking the host with rust-lld and self-contained objects, or another way that needs no C compiler, and record what failed and its error.\n3. Find out whether cargo can fetch from crates.io in the slot (one small dependency) and record it; if it cannot, say how an offline build would need its crates supplied.\n4. Write the recipe into roles/PLOT.md under its own heading: the exact environment and command, marked \"verified on a throwaway crate with a build script and a proc macro, 2026-12-..\". Keep it short; bump the front matter's `updated`.\n\nFiles you may touch: roles/PLOT.md and anything under scratch/. Done: roles/PLOT.md holds a recipe you used to run a passing test of such a crate, or, if no recipe works, outbox/report.md says exactly what blocks it and what the slot would need."
+id: "ih-sec-i16-toolchain-recipe-2"
+level: 0
+plans: 0
+posted_at: "2026-12-09T00:23:31Z"
+posted_by: "ih-sec-i16-build-recipe-run-plan"
+priority: 1
+projects:
+  - "endojs/endo-but-for-bots"
+requires: []
+role: "planner"
+step_of: "ih-sec-i16-build-recipe-run-plan"
+step_of_plan: 1
+title: "Write the no-C-toolchain Rust build recipe into roles/PLOT.md, verified on a crate with a build script and a proc macro"
