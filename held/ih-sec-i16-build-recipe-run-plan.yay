@@ -17,7 +17,7 @@ hold:
   at: "2026-12-09T00:23:31Z"
   reason: "plan"
 id: "ih-sec-i16-build-recipe-run-plan"
-level: 2
+level: 3
 plan_log:
   - at: "2026-12-09T00:23:31Z"
     elapsed_s: 132
