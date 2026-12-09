@@ -1,5 +1,5 @@
 after:
-  - "ih-sec-i16-build-recipe"
+  - "ih-sec-i16-build-recipe-plan"
   - "ih-sec-i16-probe-baseline"
 arc: "maintainer"
 attempts: 1
@@ -18,7 +18,7 @@ hold:
   at: "2026-12-09T00:06:32Z"
   reason: "plan"
 id: "ih-sec-i16-baseline-plan"
-level: 1
+level: 2
 plan_log:
   - at: "2026-12-09T00:06:32Z"
     elapsed_s: 151
@@ -41,7 +41,7 @@ role: "planner"
 step_of: "impl-plan"
 step_of_plan: 1
 steps:
-  - "ih-sec-i16-build-recipe"
+  - "ih-sec-i16-build-recipe-plan"
   - "ih-sec-i16-probe-baseline"
 title: "Plan the rest of: Segmenter: work out the build recipe and measure the baseline meter"
 under:

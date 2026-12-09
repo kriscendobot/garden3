@@ -42,7 +42,7 @@ hold:
   at: "2026-12-08T23:59:29Z"
   reason: "plan"
 id: "impl-plan"
-level: 2
+level: 3
 plan_log:
   - at: "2026-12-08T23:59:29Z"
     elapsed_s: 113
