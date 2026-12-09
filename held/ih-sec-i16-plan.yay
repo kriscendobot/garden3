@@ -22,7 +22,7 @@ hold:
   at: "2026-12-08T23:53:02Z"
   reason: "plan"
 id: "ih-sec-i16-plan"
-level: 5
+level: 6
 plan_log:
   - at: "2026-12-08T23:53:02Z"
     elapsed_s: 126
