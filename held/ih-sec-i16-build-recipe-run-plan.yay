@@ -1,6 +1,5 @@
 after:
   - "ih-sec-i16-build-recipe-run-2"
-  - "ih-sec-i16-toolchain-recipe-2"
 arc: "maintainer"
 attempts: 1
 body: "`ih-sec-i16-build-recipe-run` ran out of time and handed off. Plan the steps that remain, all the way to\ncompletion, and dispatch them as your children. Do not do the work yourself.\n\nWhat was asked:\n\nPart of the Iron Horse security ratchet, target 02 (ih-sec-i16): Intl.Segmenter's make_segment_data_object (rust/engine/ironhorse-vm/src/interp/natives/intl.rs, about line 334) clones the whole input and allocates a fresh full-input string for every segment's `input` field. This step only makes the crate buildable; it changes no project file.\n\nStarts from: llm at 7c636a85fa. Nothing is on any branch yet: job/ih-sec-i16-baseline/1 does not exist, and job/ih-sec-i16/1 sits at 7c636a85fa with no commits of its own. roles/PLOT.md holds the toolchain recipe from ih-sec-i16-toolchain-recipe (verified on a throwaway crate only). ih-sec-i16-clone-fix left a patch for src/project.js that the maintainer must land on the shed before this step can check out.\n\nRules:\n- Check out with `garden project add endojs/endo-but-for-bots 7c636a85fa`. Do this first. If it still fails with git's \"dubious ownership\" error, stop at once and hand off: the shed fix from ih-sec-i16-clone-fix has not landed. Do not edit global git config and do not clone by other means.\n- Two other lanes change the same engine. Touch no project file. Leave buffer.rs alone (pull request 1746).\n- The slot has no C toolchain. Build only with the recipe in roles/PLOT.md, everything under scratch/, TMPDIR under scratch/ because /tmp is noexec.\n\nDo:\n1. Check out as above.\n2. Follow roles/PLOT.md exactly. Run `cargo test -p ironhorse-vm --no-run` from the checkout's Rust workspace and time the cold build (`time`, or date before and after). Then run one real test (for example one in the intl natives, `cargo test -p ironhorse-vm <name>`) and see it pass. Keep each command well inside your clock; run the build in the background and watch it if it is long.\n3. Correct roles/PLOT.md where the crate needed more than the throwaway crate did, record the cold build time, and change its mark to \"verified on cargo test -p ironhorse-vm at 7c636a85fa\".\n\nFiles you may touch: roles/PLOT.md, and anything under scratch/. No project file; list every file you touched in your report.\n\nReport: the recipe, what you ran and what it printed, the cold build time. Done: roles/PLOT.md holds a recipe you used to build and run a test of ironhorse-vm.\nWhat it says is done: Nothing. No checkout, no build, no file changed.\nWhat it says remains: The maintainer lands the ih-sec-i16-clone-fix patch for src/project.js on the shed. Then rerun this step: check out llm at 7c636a85fa, build and test ironhorse-vm with the recipe, and update roles/PLOT.md. Note: roles/PLOT.md in this slot does not contain the toolchain recipe from ih-sec-i16-toolchain-recipe (it holds only the three generic plot norms, updated 2026-11-17), so that recipe also needs to reach the plot, or be carried in the job, before the rerun.\nIts work is on the branch job/ih-sec-i16-build-recipe-run/1 of each project it checked out.\n"
@@ -9,8 +8,8 @@ cost:
   engagements: 1
   tokens: 0
 cost_under:
-  elapsed_s: 191
-  engagements: 2
+  elapsed_s: 474
+  engagements: 3
   tokens: 0
 envelope: "maintainer"
 generation: 1
@@ -43,12 +42,14 @@ step_of: "ih-sec-i16-build-recipe-plan"
 step_of_plan: 1
 steps:
   - "ih-sec-i16-build-recipe-run-2"
-  - "ih-sec-i16-toolchain-recipe-2"
 title: "Plan the rest of: Segmenter: check out llm at 7c636a85fa, build and run cargo test -p ironhorse-vm with the PLOT.md recipe"
 under:
   ih-sec-i16-build-recipe-run:
     level: 0
     step: true
   ih-sec-i16-clone-fix-upload-pack:
+    level: 0
+    step: true
+  ih-sec-i16-toolchain-recipe-2:
     level: 0
     step: true
