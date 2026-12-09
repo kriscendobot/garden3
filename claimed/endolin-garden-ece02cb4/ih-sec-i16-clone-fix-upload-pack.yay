@@ -1,7 +1,17 @@
 after: []
 arc: "maintainer"
-attempts: 0
+attempts: 1
 body: "Starts from the shed as exported into the slot (src/project.js, test/slots.test.js). No project checkout is needed or allowed; do not run `garden project add` except to show the failure.\n\nDiagnosis proven by the planner on 2026-12-09: src/project.js runs `git -c safe.directory=* clone --shared ...`, but for a local-path clone git strips GIT_CONFIG_PARAMETERS before it spawns `git-upload-pack`, so the `-c` never reaches the process that opens the bare repository. In this slot `git -c safe.directory=* ls-remote <bare> HEAD` fails with \"dubious ownership\"; `git ls-remote --upload-pack=\"git -c safe.directory=* upload-pack\" <bare> HEAD` and `GIT_CONFIG_GLOBAL=<file holding [safe] directory = *> git ls-remote <bare> HEAD` both print 7c636a85facd5698762b4df12bc5a3cad3f22fdf. `garden project add endojs/endo-but-for-bots 7c636a85fa` still fails with the dubious ownership error at the time of planning.\n\nDo:\n1. In a copy of the shed's src/ and test/ under scratch/, change makeProjects in src/project.js so the clone's upload-pack also gets safe.directory: pass `--upload-pack` with `git -c safe.directory=* upload-pack` to the clone call (keep the existing `-c` for the commands git runs in-process). Do not edit global git config; do not set an environment variable for the whole slot.\n2. Add or extend a test (test/slots.test.js or a new test/project.test.js) that checks the clone argument list carries the upload-pack override, using the module's `run` power.\n3. Run `node --test` on the copy and see it pass. Then show the fix against the real case: from scratch/, import the patched makeProjects with real powers, home set to a throwaway directory holding a copy of JOB.yay, and add endojs/endo-but-for-bots at 7c636a85fa; show the checkout's HEAD is 7c636a85fa. Delete that throwaway checkout afterward.\n4. Write the patch as outbox/project-upload-pack.patch (a `git diff` against the shed's src/project.js and the test), and say in outbox/report.md that the maintainer must land it on origin/shed before ih-sec-i16-build-recipe-run-2 can check out.\n\nFiles you may touch: anything under scratch/ and outbox/. Your edits to src/ are discarded, so the patch is the product. Done: a patch whose test passes and whose real clone of the bare repository succeeds in a slot."
+claim:
+  at: "2026-12-09T00:25:03Z"
+  expires_at: "2026-12-09T01:15:33Z"
+  generation: 1
+  host: "endolin-garden-ece02cb4"
+  plot: ""
+  window_s: 2400
+  worker: "endolin-garden-ece02cb4-w"
+envelope: "maintainer"
+generation: 1
 id: "ih-sec-i16-clone-fix-upload-pack"
 level: 0
 plans: 0
