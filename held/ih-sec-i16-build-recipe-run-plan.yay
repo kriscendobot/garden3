@@ -1,6 +1,5 @@
 after:
   - "ih-sec-i16-build-recipe-run-2"
-  - "ih-sec-i16-clone-fix-upload-pack"
   - "ih-sec-i16-toolchain-recipe-2"
 arc: "maintainer"
 attempts: 1
@@ -10,8 +9,8 @@ cost:
   engagements: 1
   tokens: 0
 cost_under:
-  elapsed_s: 30
-  engagements: 1
+  elapsed_s: 191
+  engagements: 2
   tokens: 0
 envelope: "maintainer"
 generation: 1
@@ -44,10 +43,12 @@ step_of: "ih-sec-i16-build-recipe-plan"
 step_of_plan: 1
 steps:
   - "ih-sec-i16-build-recipe-run-2"
-  - "ih-sec-i16-clone-fix-upload-pack"
   - "ih-sec-i16-toolchain-recipe-2"
 title: "Plan the rest of: Segmenter: check out llm at 7c636a85fa, build and run cargo test -p ironhorse-vm with the PLOT.md recipe"
 under:
   ih-sec-i16-build-recipe-run:
+    level: 0
+    step: true
+  ih-sec-i16-clone-fix-upload-pack:
     level: 0
     step: true

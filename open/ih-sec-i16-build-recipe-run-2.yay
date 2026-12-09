@@ -1,5 +1,4 @@
 after:
-  - "ih-sec-i16-clone-fix-upload-pack"
   - "ih-sec-i16-toolchain-recipe-2"
 arc: "maintainer"
 attempts: 0
@@ -17,3 +16,7 @@ role: "planner"
 step_of: "ih-sec-i16-build-recipe-run-plan"
 step_of_plan: 1
 title: "Segmenter: check out llm at 7c636a85fa, build and run cargo test -p ironhorse-vm with the PLOT.md recipe"
+under:
+  ih-sec-i16-clone-fix-upload-pack:
+    level: 0
+    step: false
